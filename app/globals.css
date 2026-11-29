@@ -22,6 +22,11 @@
     src : url(/Gilroy-Bold.ttf);
 }
 
+@font-face {
+  font-family: "Bangers";
+  src : url(/Bangers-Regular.ttf)
+}
+
 @theme{
     --font-heathergreen: "Heathergreen";
     --font-Gilory-medium : "Gilory-Medium";

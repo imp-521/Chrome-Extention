@@ -53,7 +53,7 @@ const SettingsModal = ({
         aria-modal="true"
         aria-labelledby="settings-title"
       >
-        <div className="w-full border-b border-white/10 p-4 flex items-center justify-between flex-row-reverse z-50">
+        <div className="settings-header w-full border-b border-white/10 p-4 flex items-center justify-between flex-row-reverse z-50">
           <button
             onClick={onClose}
             className="cursor-pointer w-9 h-9 flex items-center justify-center rounded-full figma-glass-static text-white"
@@ -66,7 +66,7 @@ const SettingsModal = ({
           <h2 id="settings-title" className="text-lg font-bold select-none">
             Settings
           </h2>
-          <div className="w-9 h-9 flex items-center justify-center rounded-full figma-glass-static text-white"><FiSettings /></div>
+          <div className="w-9 h-9 flex items-center justify-center rounded-full bg-white/15 border border-white/20 text-white"><FiSettings /></div>
           </div>
         </div>
 

@@ -21,11 +21,7 @@ const ThemeSettings = ({ activeTheme, onThemeChange }: ThemeSettingsProps) => {
           <div
             onClick={() => onThemeChange(theme.id)}
             key={theme.id}
-            className={`theme-card rounded-xl p-3 cursor-pointer transition-all duration-300 ${
-              activeTheme === theme.id
-                ? "bg-slate-800/80"
-                : ""
-            }`}
+            className={`theme-card rounded-xl p-3 cursor-pointer transition-all duration-300 figma-glass-static`}
           >
             <img
               src={theme.image}

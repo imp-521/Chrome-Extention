@@ -122,7 +122,7 @@ const SongPlayer = () => {
       {/* header */}
       <div className="w-full flex items-center justify-between relative z-10 mb-3">
         {/* left */}
-        <div className="flex items-center gap-1.5 cursor-grab"  data-drag-handle>
+        <div className="flex items-center gap-1.5 cursor-grab">
           <MdDragIndicator className="text-white/50 text-xl " />
           <div className="flex flex-col">
             <span className="text-sm font-semibold tracking-wide">
@@ -149,7 +149,7 @@ const SongPlayer = () => {
             }`}
           />
           <span
-            className={`text-[10px] font-semibold tracking-wider ${
+            className={`manga-text-white text-[10px] font-semibold tracking-wider ${
               isBuffering
                 ? "text-amber-400"
                 : isPlaying
@@ -217,18 +217,17 @@ const SongPlayer = () => {
             </p>
           </div>
 
-          <div className="flex items-center justify-center gap-3">
+          <div className="flex items-center justify-center gap-2">
             <button
               onClick={previousStation}
-              className="text-white/70 hover:text-white"
+              className="figma-glass-static w-7 h-7 flex items-center justify-center text-white/70 hover:text-white rounded-full"
             >
-              <RiSkipBackFill className="text-lg" />
+              <RiSkipBackFill className="text-sm" />
             </button>
 
             <button
               onClick={togglePlay}
-              style={{ backgroundColor: "#0F172A" }}
-              className="w-10 h-10 rounded-full text-white flex items-center justify-center"
+              className="figma-glass-static w-10 h-10 rounded-full text-white flex items-center justify-center"
             >
               {isPlaying ? (
                 <RiPauseFill className="text-xl" />
@@ -239,9 +238,9 @@ const SongPlayer = () => {
 
             <button
               onClick={nextStation}
-              className="text-white/70 hover:text-white"
+              className="figma-glass-static w-7 h-7 flex items-center justify-center text-white/70 hover:text-white rounded-full"
             >
-              <RiSkipForwardFill className="text-lg" />
+              <RiSkipForwardFill className="text-sm" />
             </button>
           </div>
         </div>

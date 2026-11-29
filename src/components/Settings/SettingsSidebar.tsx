@@ -28,7 +28,7 @@ const tabs: { id: SettingsTab; label: string; icon: React.ElementType }[] = [
 
 const SettingsSidebar = ({ activeTab, onTabChange }: SettingsSidebarProps) => {
   return (
-    <aside className="w-60 border-r border-white/10 p-4 flex flex-col justify-between">
+    <aside className="settings-header w-60 border-r border-white/10 p-4 flex flex-col justify-between">
       <nav className="flex flex-col gap-2">
         {tabs.map((tab) => {
           const Icon = tab.icon;

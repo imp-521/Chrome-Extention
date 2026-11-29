@@ -66,7 +66,7 @@ const Pomodoro = () => {
             {mode === "focus" ? "Focus" : "Rest"}
           </span>
         </div>
-        <div className="flex items-center gap-1 rounded-full bg-[#0F172A] p-1 backdrop-blur-md">
+        <div className="flex items-center gap-1 rounded-full figma-glass-static p-1 backdrop-blur-md">
           <button
             onClick={() => {
               handleChangeMode("focus");
@@ -108,8 +108,8 @@ const Pomodoro = () => {
                 ? handleResume
                 : handleStart
           }
-          style={{ backgroundColor: "#0F172A" }}
-          className="flex flex-1 items-center justify-center rounded-full cursor-pointer px-5 py-1 text-sm font-medium text-white"
+
+          className="figma-glass-static flex flex-1 items-center justify-center rounded-full cursor-pointer px-5 py-1 text-sm font-medium text-white"
         >
           <span className="flex items-center gap-2">
             {status === "running" ? (
@@ -133,8 +133,8 @@ const Pomodoro = () => {
 
         <button
           onClick={handleReset}
-          style={{ backgroundColor: "#0F172A" }}
-          className="flex flex-1 items-center justify-center rounded-full cursor-pointer px-5 py-1 text-sm font-medium text-white gap-2"
+
+          className="figma-glass-static flex flex-1 items-center justify-center rounded-full cursor-pointer px-5 py-1 text-sm font-medium text-white gap-2"
         >
           <RiRestartLine /> Reset
         </button>

@@ -78,9 +78,8 @@ const WaterReminder = () => {
         <button
           type="button"
           onClick={toggleReminder}
-          className="h-7 w-7 rounded-full flex items-center justify-center text-white"
+          className="figma-glass-static h-7 w-7 rounded-full flex items-center justify-center text-white"
           title={reminderEnabled ? "Reminder On" : "Reminder Off"}
-          style={{ backgroundColor: "#0F172A" }}
         >
           {reminderEnabled ? (
             <RiNotification3Fill className="text-xs" />
@@ -151,8 +150,8 @@ const WaterReminder = () => {
               type="button"
               disabled={isGoalAchieved}
               onClick={() => updateDrunk(drunkMl + 250)}
-              style={{ backgroundColor: "#0F172A" }}
-              className={`flex-1 h-8 rounded-full px-3 flex items-center justify-center gap-1.5 text-xs font-bold transition-all duration-200 shadow-sm text-white whitespace-nowrap ${
+
+              className={`figma-glass-static flex-1 h-8 rounded-full px-3 flex items-center justify-center gap-1.5 text-xs font-bold transition-all duration-200 shadow-sm text-white whitespace-nowrap ${
                 isGoalAchieved
                   ? "opacity-30 cursor-not-allowed"
                   : "cursor-pointer"
@@ -165,8 +164,8 @@ const WaterReminder = () => {
               type="button"
               disabled={isGoalAchieved}
               onClick={() => updateDrunk(drunkMl + 500)}
-              style={{ backgroundColor: "#0F172A" }}
-              className={`flex-1 h-8 rounded-full px-3 flex items-center justify-center gap-1.5 text-xs font-bold transition-all duration-200 shadow-sm text-white whitespace-nowrap ${
+
+              className={`figma-glass-static flex-1 h-8 rounded-full px-3 flex items-center justify-center gap-1.5 text-xs font-bold transition-all duration-200 shadow-sm text-white whitespace-nowrap ${
                 isGoalAchieved
                   ? "opacity-30 cursor-not-allowed"
                   : "cursor-pointer"

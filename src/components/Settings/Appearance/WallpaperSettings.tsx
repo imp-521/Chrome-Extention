@@ -56,13 +56,13 @@ const WallpaperSettings = ({
 
         <button
           onClick={() => wallpaperInputRef.current?.click()}
-          className="flex cursor-pointer items-center gap-2 rounded-lg border border-white/15 bg-white/15 px-4 py-2 text-xs font-medium text-white transition hover:bg-white/25"
+          className="flex cursor-pointer items-center gap-2 rounded-lg  bg-white/15 px-4 py-2 text-xs font-medium text-white transition hover:bg-white/25 figma-glass-static"
         >
           Upload Media
         </button>
 
         <button
-          className="flex cursor-pointer items-center justify-center rounded-lg border border-white/10 bg-black/10 px-4 py-2 text-xs text-white/70 transition hover:bg-white/10 hover:text-white"
+          className="flex cursor-pointer items-center justify-center rounded-lg bg-black/10 px-4 py-2 text-xs text-white/70 transition hover:bg-white/10 hover:text-white figma-glass-static"
           onClick={onWallpaperReset}
         >
           Reset Wallpaper
@@ -85,7 +85,7 @@ const WallpaperSettings = ({
           }}
           onDragEnter={() => setIsDragging(true)}
           onDragLeave={() => setIsDragging(false)}
-          className="group flex min-h-40 items-center justify-center overflow-hidden rounded-xl border border-dashed transition relative"
+          className="group flex min-h-40 items-center justify-center overflow-hidden rounded-xl transition relative figma-glass-static"
         >
           <div className="w-full overflow-hidden rounded-lg">
             {wallpaper.type === "image" ? (
@@ -113,11 +113,11 @@ const WallpaperSettings = ({
             >
               <FiUploadCloud size={32} color="white" />
 
-              <p className="text-sm font-medium text-white">
+              <p className="manga-text-white text-sm font-medium text-white">
                 Drag & Drop your media here
               </p>
 
-              <p className="text-xs text-white/60">
+              <p className="manga-text-white text-xs text-white/60">
                 or click Upload Media to browse files
               </p>
             </div>
@@ -146,14 +146,14 @@ const WallpaperSettings = ({
             value={wallpaperUrl}
             onChange={(event) => setWallpaperUrl(event.target.value)}
             placeholder="https://example.com/image.jpg"
-            className="min-w-0 flex-1 rounded-lg border border-white/10 bg-black/15 px-3 py-2 text-xs text-white outline-none placeholder:text-white/30 transition focus:border-white/30 focus:bg-black/20"
+            className="min-w-0 flex-1 rounded-lg px-3 py-2 text-xs text-white outline-none placeholder:text-white/30 transition focus:border-white/30 focus:bg-black/20"
           />
 
           <button
             onClick={() => {
               onWallpaperPick(newWallpaper);
             }}
-            className="shrink-0 cursor-pointer rounded-lg border border-white/15 bg-white/15 px-4 py-2 text-xs font-medium text-white transition hover:bg-white/25"
+            className="shrink-0 cursor-pointer rounded-lg px-4 py-2 text-xs font-medium text-white transition hover:bg-white/25 figma-glass-static"
           >
             Apply Link
           </button>

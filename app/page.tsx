@@ -6,6 +6,7 @@ import SettingsButton from "@/src/components/SettingsButton/SettingsButton";
 import Shortcuts from "@/src/components/Shortcuts/Shortcuts";
 import StartButton from "@/src/components/StartButton/StartButton";
 import React, { useState } from "react";
+import { UI_THEMES } from "@/src/Themes";
 
 type Wallpaper = {
   type: "image" | "video";
@@ -50,15 +51,39 @@ const page = () => {
     });
   };
 
+  const handleThemeChange = (themeId: string) => {
+    setActiveTheme(themeId);
+
+    const selectedTheme = UI_THEMES.find((theme) => theme.id === themeId);
+
+    if (selectedTheme) {
+      setWallpaper({
+        type: "image",
+        dataUrl: selectedTheme.image,
+        name: selectedTheme.name,
+      });
+    }
+  };
+
   return (
     <main
       data-theme={activeTheme}
-      style={{
-        backgroundImage:
-          wallpaper.type === "image" ? `url('${wallpaper.dataUrl}')` : "none",
-      }}
-      className="h-dvh w-full overflow-hidden bg-cover bg-center bg-no-repeat relative"
+      className="h-dvh w-full overflow-hidden relative"
     >
+
+      <div className="theme-bg absolute inset-0 z-[1] pointer-events-none" />
+
+      {/* Background image */}
+      {wallpaper.type === "image" && (
+        <div
+          style={{
+            backgroundImage: `url('${wallpaper.dataUrl}')`,
+          }}
+          className="theme-wallpaper absolute inset-0 bg-cover bg-center bg-no-repeat z-0"
+        />
+      )}
+
+      {/* Background video */}
       {wallpaper.type === "video" && (
         <video
           src={wallpaper.dataUrl}
@@ -70,12 +95,15 @@ const page = () => {
         />
       )}
 
+      {/* Application content */}
       <div className="relative z-10 h-full w-full">
         <Clock isDashboard={showDashboard} />
+
         {showDashboard ? (
           <Dashboard
             onClose={() => setShowDashboard(false)}
             onSettingsClick={() => setShowSettings(true)}
+            activeTheme={activeTheme}
           />
         ) : (
           <>
@@ -92,7 +120,7 @@ const page = () => {
             onWallpaperPick={handleWallpaperPick}
             onWallpaperReset={handleWallpaperReset}
             activeTheme={activeTheme}
-            onThemeChange={setActiveTheme}
+            onThemeChange={handleThemeChange}
           />
         )}
       </div>

@@ -95,7 +95,13 @@ const computeStats = (data: ActivityDay[]) => {
   return { totalActiveDays, maxStreak, currentStreak };
 };
 
-const StreakGrid = () => {
+type StreakGridProps = {
+  activeTheme : string;
+}
+
+
+
+const StreakGrid = ({activeTheme} : StreakGridProps) => {
   const [range, setRange] = useState("current");
   const [rangeMenuOpen, setRangeMenuOpen] = useState(false);
   const rangeMenuRef = useRef<HTMLDivElement>(null);
@@ -227,17 +233,17 @@ const StreakGrid = () => {
 
       <div className="w-full flex-1 min-h-0 flex items-center justify-center overflow-x-auto scrollbar-hide z-10 relative pt-5">
         <span className="text-white/40 text-xs select-none">
-          {activityData.length > 0 && (
-            <ActivityCalendar
-              data={activityData}
-              colorScheme="dark"
-              blockSize={12}
-              blockMargin={4}
-              blockRadius={3}
-              fontSize={11}
-            />
-          )}
-        </span>
+  {activityData.length > 0 && (
+    <ActivityCalendar
+      data={activityData}
+      colorScheme={activeTheme === "manga" ? "light" : "dark"}
+      blockSize={12}
+      blockMargin={4}
+      blockRadius={3}
+      fontSize={11}
+    />
+  )}
+</span>
       </div>
     </div>
   );

@@ -32,6 +32,10 @@ type Widget = {
   draggable: boolean;
 };
 
+type DashboardGridProps = {
+  activeTheme: string;
+};
+
 const laptopWidgets: Widget[] = [
   {
     id: "timer",
@@ -235,14 +239,14 @@ const desktopWidgets: Widget[] = [
 ];
 
 // we defenited this object to connect each id to each component
-const widgetsComponents: Partial<Record<WidgetId, React.ComponentType>> = {
+const widgetsComponents: Partial<Record<WidgetId, React.ComponentType<any>>> = {
   timer: Pomodoro,
-  waterReminder : WaterReminder,
-  songPlayer : SongPlayer,
-  todo : Todo,
-  streakGrid : StreakGrid,
-  importantTabs : ImportantTabs,
-  timeBoxing : TimeBoxing,
+  waterReminder: WaterReminder,
+  songPlayer: SongPlayer,
+  todo: Todo,
+  streakGrid: StreakGrid,
+  importantTabs: ImportantTabs,
+  timeBoxing: TimeBoxing,
 };
 
 // this is a fucntion that we use it  for finding out that the device is desktop or laptop
@@ -310,7 +314,7 @@ const getDynamicGridSize = (
   return { rows, cols };
 };
 
-const DashboardGrid = () => {
+const DashboardGrid = ({activeTheme}: DashboardGridProps) => {
   // in this state we are saving amount of rows and cols and also what device we are using
   const [grid, setGrid] = useState(() => {
     const width = typeof window === "undefined" ? 0 : window.innerWidth;
@@ -483,7 +487,15 @@ const DashboardGrid = () => {
             // }}
             className=""
           >
-            {Component ? <Component /> : <h2>{widget.title}</h2>}
+            {Component ? (
+              widget.id === "streakGrid" ? (
+                <StreakGrid activeTheme={activeTheme} />
+              ) : (
+                <Component />
+              )
+            ) : (
+              <h2>{widget.title}</h2>
+            )}
           </div>
         );
       })}

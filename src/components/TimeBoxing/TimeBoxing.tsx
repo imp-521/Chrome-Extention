@@ -269,7 +269,7 @@ const TimeBoxing = () => {
             setIsFormOpen(true);
           }}
           type="button"
-          className="flex items-center gap-1 px-2.5 py-1 rounded-full text-[11px] text-white/85 bg-white/10 hover:bg-white/20 transition-all cursor-pointer border border-white/15"
+          className="flex items-center gap-1 px-2.5 py-1 rounded-full text-[11px] text-white/85 bg-white/10 hover:bg-white/20 transition-all cursor-pointer figma-glass-static"
         >
           <RiAddLine className="text-xs" />
           <span>Add Task</span>
@@ -299,7 +299,7 @@ const TimeBoxing = () => {
               return (
                 <div
                   key={block.id}
-                  className="group/subtask relative flex items-center gap-2.5 py-[5px] pl-7 rounded-lg transition-all"
+                  className="manga-text-whitegroup/subtask relative flex items-center gap-2.5 py-[5px] pl-7 rounded-lg transition-all"
                 >
                   <span className="absolute left-[6px] top-1/2 w-[17px] h-px bg-white/20" />
                   {/* Timeline */}
@@ -426,7 +426,7 @@ const TimeBoxing = () => {
           {isFormOpen && (
             <div
               ref={formRef}
-              className="ml-[82px] mt-2 rounded-[18px] border border-dashed border-white/20 bg-white/[0.04] p-4"
+              className="figma-glass-static ml-[82px] mt-2 rounded-[18px] border border-dashe  p-4"
             >
               <div className="flex items-center gap-2 mb-4">
                 <RiAddLine className="text-white/60 text-lg" />
@@ -438,7 +438,7 @@ const TimeBoxing = () => {
                 <button
                   type="button"
                   onClick={() => setIsIconPickerOpen(true)}
-                  className="w-9 h-9 flex items-center justify-center rounded-lg bg-white/10 border border-white/10 hover:bg-white/15 transition-colors"
+                  className="w-9 h-9 flex items-center justify-center rounded-lg hover:bg-white/15 transition-colors figma-glass-static"
                 >
                   {selectedIcon || "☀️"}
                 </button>
@@ -461,8 +461,8 @@ const TimeBoxing = () => {
                 onChange={(e) => setNewTaskTitle(e.target.value)}
                 type="text"
                 placeholder="Enter task title..."
-                className={`w-full bg-white/[0.06] border border-white/10 rounded-lg px-3 py-2 text-xs text-white placeholder:text-white/35 outline-none focus:border-white/30 mb-3 
-                } ${shakeTaskTitleInput ? "animate-shake" : ""}`}
+                className={`w-full bg-white/[0.06] rounded-lg px-3 py-2 text-xs text-white placeholder:text-white/50 outline-none focus:border-white/30 mb-3 
+                figma-glass-static } ${shakeTaskTitleInput ? "animate-shake" : ""}`}
               />
 
               {/* Time Picker */}
@@ -476,7 +476,7 @@ const TimeBoxing = () => {
                       setActiveTimeField("start");
                       setIsTimePickerOpen(true);
                     }}
-                    className="flex-1 flex items-center justify-between bg-white/[0.06] border border-white/10 rounded-lg px-3 py-2 hover:bg-white/10 transition-colors shrink-0"
+                    className="figma-glass-static flex-1 flex items-center justify-between bg-white/[0.06] rounded-lg px-3 py-2 hover:bg-white/10 transition-colors shrink-0"
                   >
                     <span className="text-xs text-white/80">{startTime}</span>
                     <RiArrowDownSLine className="text-white/50 text-base" />
@@ -492,7 +492,7 @@ const TimeBoxing = () => {
                       setActiveTimeField("end");
                       setIsTimePickerOpen(true);
                     }}
-                    className="flex-1 flex items-center justify-between bg-white/[0.06] border border-white/10 rounded-lg px-3 py-2 hover:bg-white/10 transition-colors shrink-0"
+                    className="figma-glass-static flex-1 flex items-center justify-between bg-white/[0.06] rounded-lg px-3 py-2 hover:bg-white/10 transition-colors shrink-0"
                   >
                     <span className="text-xs text-white/80">{endTime}</span>
                     <RiArrowDownSLine className="text-white/50 text-base" />
@@ -550,13 +550,13 @@ const TimeBoxing = () => {
                   onChange={(e) => setNewSubtaskTitle(e.target.value)}
                   type="text"
                   placeholder="Add a subtask..."
-                  className={`flex-1 min-w-0 bg-white/[0.06] border rounded-lg px-3 py-2 text-xs text-white placeholder:text-white/35 outline-none transition-colors duration-200 border-white/10 focus:border-white/30 ${shakeSubtaskInput ? "animate-shake" : ""}`}
+                  className={`figma-glass-static flex-1 min-w-0 bg-white/[0.06] border rounded-lg px-3 py-2 text-xs text-white placeholder:text-white/50 outline-none transition-colors duration-200 focus:border-white/30 ${shakeSubtaskInput ? "animate-shake" : ""}`}
                 />
 
                 <button
                   onClick={handleAddSubtask}
                   type="button"
-                  className="w-8 h-8 shrink-0 flex items-center justify-center rounded-lg bg-white/10 hover:bg-white/20 text-white/70 transition-colors"
+                  className="figma-glass-static w-8 h-8 shrink-0 flex items-center justify-center rounded-lg bg-white/10 hover:bg-white/20 text-white/70 transition-colors"
                 >
                   <RiAddLine className="text-base" />
                 </button>
@@ -583,14 +583,14 @@ const TimeBoxing = () => {
               <div className="flex justify-end gap-2">
                 <button
                   onClick={() => setIsFormOpen(false)}
-                  className="px-3 py-1.5 rounded-lg text-[10px] text-white/60 hover:bg-white/10 transition-colors"
+                  className="figma-glass-static px-3 py-1.5 rounded-lg text-[10px] text-white/60 hover:text-white transition-colors"
                 >
                   Cancel
                 </button>
 
                 <button
                   onClick={handleSaveTask}
-                  className="px-3 py-1.5 rounded-lg text-[10px] text-white bg-white/15 hover:bg-white/25 transition-colors"
+                  className="figma-glass-static px-3 py-1.5 rounded-lg text-[10px] text-white bg-white/15 hover:bg-white/25 transition-colors"
                 >
                   Save Task
                 </button>
