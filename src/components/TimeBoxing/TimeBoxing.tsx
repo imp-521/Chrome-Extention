@@ -258,7 +258,7 @@ const TimeBoxing = () => {
       {/* Header */}
       <div className="w-full flex items-center justify-between z-10 relative shrink-0 mb-3">
         <div className="flex items-center gap-1.5 text-white/70 text-xs font-gilroy-medium cursor-grab">
-          <MdDragIndicator className="text-white/50 text-lg" />
+          <MdDragIndicator className="text-white/50 text-lg manga-icon" />
           <span>Time Boxing</span>
         </div>
 

@@ -7,6 +7,7 @@ import Shortcuts from "@/src/components/Shortcuts/Shortcuts";
 import StartButton from "@/src/components/StartButton/StartButton";
 import React, { useState } from "react";
 import { UI_THEMES } from "@/src/Themes";
+import { BarLoader } from "react-spinners";
 
 type Wallpaper = {
   type: "image" | "video";
@@ -23,6 +24,7 @@ const page = () => {
     name: "Default Wallpaper",
   });
   const [activeTheme, setActiveTheme] = useState("default");
+  const [isThemeLoading, setIsThemeLoading] = useState(false);
 
   const handleWallpaperPick = (fileOrWallpaper: File | Wallpaper) => {
     if (fileOrWallpaper instanceof File) {
@@ -43,13 +45,19 @@ const page = () => {
     setWallpaper(fileOrWallpaper);
   };
 
-  const handleWallpaperReset = () => {
+ const handleWallpaperReset = () => {
+  const selectedTheme = UI_THEMES.find(
+    (theme) => theme.id === activeTheme
+  );
+
+  if (selectedTheme) {
     setWallpaper({
       type: "image",
-      dataUrl: "/default-wallpaper.jpg",
-      name: "Default Wallpaper",
+      dataUrl: selectedTheme.image,
+      name: selectedTheme.name,
     });
-  };
+  }
+};
 
   const handleThemeChange = (themeId: string) => {
     setActiveTheme(themeId);
@@ -65,12 +73,28 @@ const page = () => {
     }
   };
 
+  const themeChange = async (nextTheme: string) => {
+    if (nextTheme === activeTheme) return;
+
+    setIsThemeLoading(true);
+
+    await new Promise((resolve) => setTimeout(resolve, 400));
+
+    handleThemeChange(nextTheme);
+
+    setIsThemeLoading(false);
+  };
+
   return (
     <main
       data-theme={activeTheme}
       className="h-dvh w-full overflow-hidden relative"
     >
-
+      {isThemeLoading && (
+        <div className="fixed inset-0 z-[9999] flex items-center justify-center bg-black/90">
+          <BarLoader color="#ffffff" width={110} height={3} />
+        </div>
+      )}
       <div className="theme-bg absolute inset-0 z-[1] pointer-events-none" />
 
       {/* Background image */}
@@ -120,7 +144,7 @@ const page = () => {
             onWallpaperPick={handleWallpaperPick}
             onWallpaperReset={handleWallpaperReset}
             activeTheme={activeTheme}
-            onThemeChange={handleThemeChange}
+            onThemeChange={themeChange}
           />
         )}
       </div>

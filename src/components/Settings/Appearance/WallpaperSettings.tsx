@@ -146,7 +146,7 @@ const WallpaperSettings = ({
             value={wallpaperUrl}
             onChange={(event) => setWallpaperUrl(event.target.value)}
             placeholder="https://example.com/image.jpg"
-            className="min-w-0 flex-1 rounded-lg px-3 py-2 text-xs text-white outline-none placeholder:text-white/30 transition focus:border-white/30 focus:bg-black/20"
+            className="min-w-0 flex-1 rounded-lg px-3 py-2 text-xs text-white outline-none placeholder:text-white/50 transition border border-white/20 bg-white/20  focus:border-white/30 focus:bg-black/20"
           />
 
           <button

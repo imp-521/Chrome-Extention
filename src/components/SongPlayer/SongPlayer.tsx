@@ -123,7 +123,7 @@ const SongPlayer = () => {
       <div className="w-full flex items-center justify-between relative z-10 mb-3">
         {/* left */}
         <div className="flex items-center gap-1.5 cursor-grab">
-          <MdDragIndicator className="text-white/50 text-xl " />
+          <MdDragIndicator className="text-white/50 text-xl manga-icon" />
           <div className="flex flex-col">
             <span className="text-sm font-semibold tracking-wide">
               Lofi Radio

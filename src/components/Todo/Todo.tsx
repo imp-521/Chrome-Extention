@@ -136,7 +136,7 @@ const Todo = () => {
 
       <div className="flex items-center justify-start gap-1.5 mb-3">
         <span>
-          <MdDragIndicator className="text-lg cursor-grab text-white/70" />
+          <MdDragIndicator className="text-lg cursor-grab text-white/70 manga-icon" />
         </span>
         <span className="select-none cursor-grab text-white/70 text-xs">
           Notepad
@@ -154,12 +154,12 @@ const Todo = () => {
               type="button"
               onClick={() => toggleDone(task.id)}
               title={task.done ? "Mark as not done" : "Mark as done"}
-              className="shrink-0 text-white/80 hover:text-white cursor-pointer focus:outline-none"
+              className="shrink-0 text-white/80 hover:text-white cursor-pointer focus:outline-none no-manga-press"
             >
               {task.done ? (
-                <RiCheckboxCircleFill className="text-base text-white/70" />
+                <RiCheckboxCircleFill className="text-base text-white/70 manga-icon" />
               ) : (
-                <RiCheckboxBlankCircleLine className="text-base text-white/60 hover:text-white" />
+                <RiCheckboxBlankCircleLine className="text-base text-white/60 hover:text-white manga-icon" />
               )}
             </button>
 
@@ -225,7 +225,7 @@ const Todo = () => {
                 addTask();
               }
             }}
-            className="w-full bg-transparent outline-none font-gilroy-medium text-white placeholder:text-white/30 text-xs sm:text-sm"
+            className="input-theme w-full bg-transparent outline-none font-gilroy-medium text-white placeholder:text-white/30 text-xs sm:text-sm"
             placeholder="Write a task..."
           />
         </div>

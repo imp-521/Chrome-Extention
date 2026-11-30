@@ -71,7 +71,7 @@ const WaterReminder = () => {
       {/* header */}
       <div className="w-full flex items-center justify-between z-10 relative">
         <div className="flex items-center gap-1.5 text-white/70 text-xs">
-          <MdDragIndicator className="text-lg cursor-grab text-white/70" />
+          <MdDragIndicator className="text-lg cursor-grab text-white/70 manga-icon" />
           <span className="select-none cursor-grab text-white/70 text-xs">Water Reminder</span>
         </div>
 

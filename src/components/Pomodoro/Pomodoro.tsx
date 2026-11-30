@@ -62,7 +62,7 @@ const Pomodoro = () => {
       <div className="flex items-center justify-between gap-3">
         <div className="flex items-center gap-2">
           <span className="text-white/70 text-xs tracking-wide cursor-grab flex items-center justify-center gap-1.5">
-            <MdDragIndicator className="text-lg text-white/70" />
+            <MdDragIndicator className="manga-icon text-lg text-white/70" />
             {mode === "focus" ? "Focus" : "Rest"}
           </span>
         </div>

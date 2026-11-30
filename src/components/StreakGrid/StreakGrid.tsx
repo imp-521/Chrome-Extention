@@ -157,7 +157,7 @@ const StreakGrid = ({activeTheme} : StreakGridProps) => {
       <div className="w-full flex items-center justify-between">
         {/* Title */}
         <div className="flex items-center gap-1.5 text-white/70 cursor-grab text-xs">
-          <MdDragIndicator className="text-lg text-white/70" />
+          <MdDragIndicator className="text-lg text-white/70 manga-icon" />
           <span className="select-none">Streak Grid View</span>
         </div>
 

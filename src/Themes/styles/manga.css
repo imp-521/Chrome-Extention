@@ -59,7 +59,8 @@
 [data-theme="manga"] h3,
 [data-theme="manga"] h4,
 [data-theme="manga"] p,
-[data-theme="manga"] span {
+[data-theme="manga"] span,
+[data-theme="manga"] label {
   color: #1a1a1a !important;
 }
 
@@ -70,4 +71,66 @@
 /* Settings Header */
 [data-theme="manga"] .settings-header {
   background-color: #e5e5e5 !important;
+}
+
+/* Manga - Input Borders */
+[data-theme="manga"] input,
+[data-theme="manga"] textarea,
+[data-theme="manga"] select {
+  border: 2px solid #1a1a1a !important;
+  color: #1a1a1a !important;
+}
+
+/* Manga - Input Text Color */ 
+[data-theme="manga"] input::placeholder,
+[data-theme="manga"] textarea::placeholder {
+  color: #1a1a1a !important;
+}
+
+[data-theme="manga"] .settings-icon {
+  color: #1a1a1a !important;
+}
+
+
+[data-theme="manga"] .settings-modal {
+  border-radius: 24px !important;
+  overflow: hidden !important;
+}
+
+/* Manga Press Effect */
+[data-theme="manga"] button,
+[data-theme="manga"] a {
+  transition:
+    transform 150ms ease,
+    box-shadow 150ms ease,
+    background-color 150ms ease;
+}
+
+[data-theme="manga"] button:hover,
+[data-theme="manga"] a:hover {
+  transform: translate(2px, 2px);
+  box-shadow: 2px 2px 0 #1a1a1a !important;
+}
+
+[data-theme="manga"] button:active,
+[data-theme="manga"] a:active {
+  transform: translate(4px, 4px);
+  box-shadow: none !important;
+}
+
+[data-theme="manga"] .manga-icon {
+  color: #1a1a1a !important;
+}
+
+/* Exclude specific buttons from Manga press effect */
+[data-theme="manga"] .no-manga-press,
+[data-theme="manga"] .no-manga-press:hover,
+[data-theme="manga"] .no-manga-press:active {
+  transform: none !important;
+  box-shadow: none !important;
+}
+
+
+[data-theme="manga"] .input-theme {
+  border-radius: 20px;
 }

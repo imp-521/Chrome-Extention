@@ -47,7 +47,7 @@ const SettingsModal = ({
       onClick={onClose}
     >
       <div
-        className=" flex flex-col relative h-[80vh] w-[85vw] max-w-5xl rounded-2xl figma-glass-static text-white"
+        className="settings-modal flex flex-col relative h-[80vh] w-[85vw] max-w-5xl rounded-2xl figma-glass-static text-white"
         onClick={(event) => event.stopPropagation()}
         role="dialog"
         aria-modal="true"
@@ -66,7 +66,7 @@ const SettingsModal = ({
           <h2 id="settings-title" className="text-lg font-bold select-none">
             Settings
           </h2>
-          <div className="w-9 h-9 flex items-center justify-center rounded-full bg-white/15 border border-white/20 text-white"><FiSettings /></div>
+          <div className="settings-icon w-9 h-9 flex items-center justify-center rounded-full bg-white/15 border border-white/20 text-white"><FiSettings /></div>
           </div>
         </div>
 
