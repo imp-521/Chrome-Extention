@@ -154,7 +154,7 @@ const Todo = () => {
               type="button"
               onClick={() => toggleDone(task.id)}
               title={task.done ? "Mark as not done" : "Mark as done"}
-              className="shrink-0 text-white/80 hover:text-white cursor-pointer focus:outline-none no-manga-press"
+              className="manga-no-press *:shrink-0 text-white/80 hover:text-white cursor-pointer focus:outline-none"
             >
               {task.done ? (
                 <RiCheckboxCircleFill className="text-base text-white/70 manga-icon" />
@@ -199,10 +199,10 @@ const Todo = () => {
             <button
               onClick={() => removeTask(task.id)}
               type="button"
-              className="opacity-0 group-hover/task:opacity-100 text-white/30 hover:text-white/80 transition-opacity p-0.5 cursor-pointer shrink-0"
+              className="manga-no-press opacity-0 group-hover/task:opacity-100 text-white/30 hover:text-white/80 transition-opacity p-0.5 cursor-pointer shrink-0"
               title="Delete task"
             >
-              <RiCloseLine className="text-xs" />
+              <RiCloseLine className="text-xs manga-icon" />
             </button>
           </div>
         ))}
@@ -225,7 +225,7 @@ const Todo = () => {
                 addTask();
               }
             }}
-            className="input-theme w-full bg-transparent outline-none font-gilroy-medium text-white placeholder:text-white/30 text-xs sm:text-sm"
+            className="input-theme w-full bg-transparent px-2 outline-none font-gilroy-medium text-white placeholder:text-white/30 text-xs sm:text-sm"
             placeholder="Write a task..."
           />
         </div>

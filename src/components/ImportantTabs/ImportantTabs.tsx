@@ -172,7 +172,7 @@ const ImportantTabs = () => {
                     ? `Open ${tab.links.length} links`
                     : "No links added yet"
                 }
-                className={`h-6 w-6 rounded-full bg-white/10 active:scale-95 transition-all flex items-center justify-center text-white/80 group-hover:border border-white/20 shrink-0 cursor-pointer ${
+                className={`manga-no-press settings-icon tab-open-btn h-6 w-6 rounded-full bg-white/10 active:scale-95 transition-all flex items-center justify-center text-white/80 group-hover:border border-white/20 shrink-0 cursor-pointer ${
                   !hasLinks ? "opacity-40 cursor-not-allowed" : ""
                 }`}
               >

@@ -100,7 +100,7 @@ const TimePicker = ({
   return (
     <div
       ref={popoverRef}
-      className={`absolute right-0 z-50 w-56 rounded-xl border border-white/10 bg-[#1e1e2e] p-3 shadow-xl ${
+      className={`icon-picker manga-icon-picker absolute right-0 z-50 w-56 rounded-xl border border-white/10 bg-[#1e1e2e] p-3 shadow-xl ${
         openUpwards ? "bottom-full mb-2" : "top-full mt-2"
       }`}
     >
@@ -186,7 +186,7 @@ const TimePicker = ({
       <button
         type="button"
         onClick={handleApply}
-        className="w-full bg-blue-500 hover:bg-blue-600 text-white text-xs font-medium rounded-md py-1.5 transition-colors"
+        className="pomodoro-mode-btn manga-no-press w-full bg-blue-500 hover:bg-blue-600 text-white text-xs font-medium rounded-md py-1.5 transition-colors"
       >
         Apply
       </button>

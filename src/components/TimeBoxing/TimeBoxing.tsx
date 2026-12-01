@@ -462,7 +462,7 @@ const TimeBoxing = () => {
                 type="text"
                 placeholder="Enter task title..."
                 className={`w-full bg-white/[0.06] rounded-lg px-3 py-2 text-xs text-white placeholder:text-white/50 outline-none focus:border-white/30 mb-3 
-                figma-glass-static } ${shakeTaskTitleInput ? "animate-shake" : ""}`}
+                 } ${shakeTaskTitleInput ? "animate-shake" : ""}`}
               />
 
               {/* Time Picker */}
@@ -550,7 +550,7 @@ const TimeBoxing = () => {
                   onChange={(e) => setNewSubtaskTitle(e.target.value)}
                   type="text"
                   placeholder="Add a subtask..."
-                  className={`figma-glass-static flex-1 min-w-0 bg-white/[0.06] border rounded-lg px-3 py-2 text-xs text-white placeholder:text-white/50 outline-none transition-colors duration-200 focus:border-white/30 ${shakeSubtaskInput ? "animate-shake" : ""}`}
+                  className={`flex-1 min-w-0 bg-white/[0.06] border rounded-lg px-3 py-2 text-xs text-white placeholder:text-white/50 outline-none transition-colors duration-200 focus:border-white/30 ${shakeSubtaskInput ? "animate-shake" : ""}`}
                 />
 
                 <button

@@ -182,7 +182,7 @@ const StreakGrid = ({activeTheme} : StreakGridProps) => {
             <button
               type="button"
               onClick={() => setRangeMenuOpen((prev) => !prev)}
-              className="range-dropdown h-7 px-3.5 rounded-full flex items-center gap-1.5 text-xs font-gilroy-medium text-white/90 hover:text-white transition-all cursor-pointer"
+              className="figma-glass-static range-dropdown h-7 px-3.5 rounded-full flex items-center gap-1.5 text-xs font-gilroy-medium text-white/90 hover:text-white transition-all cursor-pointer"
             >
               <span>{range === "current" ? "Current" : "This Year"}</span>
 
@@ -200,13 +200,13 @@ const StreakGrid = ({activeTheme} : StreakGridProps) => {
                     setRange("current");
                     setRangeMenuOpen(false);
                   }}
-                  className={`flex items-center justify-between gap-2 px-2.5 py-1.5 rounded-lg text-[11px] transition-colors cursor-pointer ${
+                  className={`manga-no-press flex items-center justify-between gap-2 px-2.5 py-1.5 rounded-lg text-[11px] transition-colors cursor-pointer ${
                     range === "current"
                       ? "bg-white/15 text-white"
                       : "text-white/70 hover:bg-white/10 hover:text-white"
                   }`}
                 >
-                  <span>Current</span>
+                  <span className="manga-text-white">Current</span>
                   {range === "current" && <IoCheckmark className="text-xs" />}
                 </button>
 
@@ -216,13 +216,13 @@ const StreakGrid = ({activeTheme} : StreakGridProps) => {
                     setRange("year");
                     setRangeMenuOpen(false);
                   }}
-                  className={`flex items-center justify-between gap-2 px-2.5 py-1.5 rounded-lg text-[11px] transition-colors cursor-pointer ${
+                  className={`manga-no-press flex items-center justify-between gap-2 px-2.5 py-1.5 rounded-lg text-[11px] transition-colors cursor-pointer ${
                     range === "year"
                       ? "bg-white/15 text-white"
                       : "text-white/70 hover:bg-white/10 hover:text-white"
                   }`}
                 >
-                  <span>This Year</span>
+                  <span className="manga-text-white">This Year</span>
                   {range === "year" && <IoCheckmark className="text-xs" />}
                 </button>
               </div>
@@ -231,7 +231,7 @@ const StreakGrid = ({activeTheme} : StreakGridProps) => {
         </div>
       </div>
 
-      <div className="w-full flex-1 min-h-0 flex items-center justify-center overflow-x-auto scrollbar-hide z-10 relative pt-5">
+      <div className="w-full flex-1 min-h-0 flex items-center justify-center overflow-x-auto scrollbar-hide z-10 relative pt-6">
         <span className="text-white/40 text-xs select-none">
   {activityData.length > 0 && (
     <ActivityCalendar

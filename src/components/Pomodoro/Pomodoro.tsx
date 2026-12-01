@@ -66,12 +66,12 @@ const Pomodoro = () => {
             {mode === "focus" ? "Focus" : "Rest"}
           </span>
         </div>
-        <div className="flex items-center gap-1 rounded-full figma-glass-static p-1 backdrop-blur-md">
+        <div className="pomodoro-mode flex items-center gap-1 rounded-full p-1 backdrop-blur-md">
           <button
             onClick={() => {
               handleChangeMode("focus");
             }}
-            className={`rounded-full px-3 py-1 text-xs font-medium ${
+            className={`manga-no-press rounded-full px-3 py-1 text-xs font-medium ${
               mode === "focus"
                 ? "bg-white/20 text-white shadow-sm"
                 : "text-white/60 hover:text-white"
@@ -83,7 +83,7 @@ const Pomodoro = () => {
             onClick={() => {
               handleChangeMode("rest");
             }}
-            className={`rounded-full px-3 py-1 text-xs font-medium ${
+            className={`manga-no-press rounded-full px-3 py-1 text-xs font-medium ${
               mode === "rest"
                 ? "bg-white/20 text-white shadow-sm"
                 : "text-white/60 hover:text-white"
@@ -94,7 +94,7 @@ const Pomodoro = () => {
         </div>
       </div>
 
-      <div className="flex flex-1 items-center justify-center font-heathergreen text-[95px] leading-none tabular-nums pb-2">
+      <div className="manga-clock flex flex-1 items-center justify-center font-heathergreen text-[95px] leading-none tabular-nums pb-0">
         {String(minutes).padStart(2, "0")}:
         {String(remainingSeconds).padStart(2, "0")}
       </div>

@@ -162,20 +162,20 @@ const Clock = ({ isDashboard }: ClockProps) => {
       </div>
 
       <div>
-        <h1 className="leading-[0.9] relative font-heathergreen text-[50vh]">
+        <h1 className="leading-[0.9] relative font-heathergreen text-[50vh] manga-clock">
           {clock}
         </h1>
       </div>
 
       <div className="flex flex-row-reverse w-full items-center justify-between pl-1 text-lg gap-4">
         <div className="font-Gilory-Bold flex gap-1.5 items-center px-3 py-1 text-lg">
-          <span>{weatherCodeToEmoji(weather.weatherCode)}</span>
-          <span className="text-slate-50">
+          <span className="manga-clock">{weatherCodeToEmoji(weather.weatherCode)}</span>
+          <span className="text-slate-50 manga-clock">
             {Math.round(weather.temperature)}°C
           </span>
         </div>
         <div className="font-Gilory-medium">
-          <span className="text-slate-50">{dayAndYear}</span>
+          <span className="text-slate-50 manga-clock">{dayAndYear}</span>
         </div>
       </div>
     </div>

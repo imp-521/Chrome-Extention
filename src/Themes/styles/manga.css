@@ -30,7 +30,7 @@
   border: 2.5px solid color-mix(in srgb, var(--theme-1, #1a1a1a) 60%, #1a1a1a) !important;
   backdrop-filter: none !important;
   -webkit-backdrop-filter: none !important;
-  box-shadow: 4px 4px 0px color-mix(in srgb, var(--theme-1, #1a1a1a) 80%, #1a1a1a) !important;
+  box-shadow: 2px 2px 0px color-mix(in srgb, var(--theme-1, #1a1a1a) 80%, #1a1a1a) !important;
   color: #1a1a1a !important;
 }
 
@@ -118,19 +118,169 @@
   box-shadow: none !important;
 }
 
-[data-theme="manga"] .manga-icon {
-  color: #1a1a1a !important;
-}
-
-/* Exclude specific buttons from Manga press effect */
-[data-theme="manga"] .no-manga-press,
-[data-theme="manga"] .no-manga-press:hover,
-[data-theme="manga"] .no-manga-press:active {
+[data-theme="manga"] button.manga-no-press,
+[data-theme="manga"] button.manga-no-press:hover {
   transform: none !important;
   box-shadow: none !important;
+  transition: none !important;
+}
+
+[data-theme="manga"] .manga-icon {
+  color: #1a1a1a !important;
 }
 
 
 [data-theme="manga"] .input-theme {
   border-radius: 20px;
 }
+
+[data-theme="manga"] .manga-clock {
+  background: linear-gradient(
+    to bottom,
+     #1a1a1a 0%,
+    #555555 50%,
+    #999999 100%
+  );
+
+  background-clip: text;
+  -webkit-background-clip: text;
+  color: transparent !important;
+  -webkit-text-fill-color: transparent;
+}
+
+/* Pomodoro Mode - Manga */
+[data-theme="manga"] .pomodoro-mode {
+  background: #e5e5e5;
+  border: 2px solid #1a1a1a;
+  border-radius: 999px;
+  padding: 4px;
+}
+
+/* Buttons */
+[data-theme="manga"] .pomodoro-mode-btn {
+  color: #1a1a1a !important;
+  background: transparent;
+  border: 1px solid transparent;
+  box-shadow: none !important;
+  transform: none !important;
+  transition: background-color 150ms ease, color 150ms ease;
+}
+
+/* Active Button */
+[data-theme="manga"] .pomodoro-mode-btn.active {
+  background: #1a1a1a !important;
+  color: #ffffff !important;
+  border-color: #1a1a1a;
+}
+
+
+/* Pomodoro Mode - Manga */
+[data-theme="manga"] .pomodoro-mode {
+  background: #474646;
+  border: 2px solid #1a1a1a;
+  border-radius: 999px;
+  padding: 3px;
+}
+
+/* Buttons */
+[data-theme="manga"] .pomodoro-mode-btn {
+  color: #1a1a1a !important;
+  background: transparent;
+  border: 1px solid transparent;
+  box-shadow: none !important;
+  transform: none !important;
+  transition: background-color 150ms ease, color 150ms ease;
+}
+
+/* Active Button */
+[data-theme="manga"] .pomodoro-mode-btn.active {
+  background: #1a1a1a !important;
+  color: #ffffff !important;
+  border-color: #1a1a1a;
+}
+
+/* Hover */
+[data-theme="manga"] .pomodoro-mode-btn:not(.active):hover {
+  background: #cccccc !important;
+  color: #1a1a1a !important;
+}
+
+[data-theme="manga"] .tab-open-btn {
+  border: 1px solid #1a1a1a !important;
+}
+
+/* Manga Icon Picker */
+[data-theme="manga"] .manga-icon-picker {
+  background: #eeeeee !important;
+  color: #1a1a1a !important;
+  border: 2px solid #1a1a1a !important;
+  border-radius: 16px !important;
+}
+
+/* Header */
+[data-theme="manga"] .manga-picker-title {
+  color: #1a1a1a !important;
+}
+
+/* Close Button */
+[data-theme="manga"] .manga-picker-close {
+  color: #1a1a1a !important;
+  background: #ffffff !important;
+  border: 1.5px solid #1a1a1a !important;
+}
+
+/* Inputs */
+[data-theme="manga"] .manga-picker-input {
+  background: #ffffff !important;
+  color: #1a1a1a !important;
+  border: 1.5px solid #1a1a1a !important;
+}
+
+[data-theme="manga"] .manga-picker-input::placeholder {
+  color: #777777 !important;
+}
+
+/* Categories */
+[data-theme="manga"] .manga-picker-category {
+  color: #1a1a1a !important;
+  background: transparent;
+}
+
+[data-theme="manga"] .manga-picker-category:hover {
+  background: #d6d6d6 !important;
+}
+
+[data-theme="manga"] .manga-picker-category.active {
+  background: #1a1a1a !important;
+  color: #ffffff !important;
+  border: 1px solid #1a1a1a;
+}
+
+/* Icon Items */
+[data-theme="manga"] .manga-picker-item {
+  color: #1a1a1a !important;
+  background: #ffffff;
+  border: 1px solid #cccccc;
+}
+
+[data-theme="manga"] .manga-picker-item:hover {
+  background: #d6d6d6 !important;
+}
+
+[data-theme="manga"] .manga-picker-item.active {
+  background: #1a1a1a !important;
+  color: #ffffff !important;
+  border: 1.5px solid #1a1a1a;
+}
+
+/* Custom Icon */
+[data-theme="manga"] .manga-picker-add {
+  background: #1a1a1a !important;
+  color: #ffffff !important;
+  border: 1.5px solid #1a1a1a !important;
+}
+
+[data-theme="manga"] .manga-picker-add:hover {
+  background: #444444 !important;
+}
+
