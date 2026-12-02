@@ -169,7 +169,7 @@ const Clock = ({ isDashboard }: ClockProps) => {
 
       <div className="flex flex-row-reverse w-full items-center justify-between pl-1 text-lg gap-4">
         <div className="font-Gilory-Bold flex gap-1.5 items-center px-3 py-1 text-lg">
-          <span className="manga-clock">{weatherCodeToEmoji(weather.weatherCode)}</span>
+          <span className="">{weatherCodeToEmoji(weather.weatherCode)}</span>
           <span className="text-slate-50 manga-clock">
             {Math.round(weather.temperature)}°C
           </span>

@@ -279,7 +279,7 @@ const TimeBoxing = () => {
       {/* Task Groups + Timeline */}
       <div className="w-full flex flex-col gap-2 flex-1 min-h-0 overflow-y-auto scrollbar-hide relative pr-0.5">
         <div className="flex flex-col gap-2 relative">
-          <div className="absolute left-[5px] top-1 bottom-1 w-px bg-white/15 pointer-events-none" />
+          <div className="manga-divider absolute left-[5px] top-1 bottom-1 w-px bg-white/15 pointer-events-none" />
 
           {[...blocks]
             .sort((a, b) => a.startTime.localeCompare(b.startTime))
@@ -301,12 +301,12 @@ const TimeBoxing = () => {
                   key={block.id}
                   className="manga-text-whitegroup/subtask relative flex items-center gap-2.5 py-[5px] pl-7 rounded-lg transition-all"
                 >
-                  <span className="absolute left-[6px] top-1/2 w-[17px] h-px bg-white/20" />
+                  <span className="manga-divider absolute left-[6px] top-1/2 w-[17px] h-px bg-white/20" />
                   {/* Timeline */}
                   <div className="w-[70px] shrink-0 relative">
                     <div className="relative flex items-center gap-2">
                       <div
-                        className={`relative z-10 w-[11px] h-[11px] rounded-full ${
+                        className={`manga-timeline-dot relative z-10 w-[11px] h-[11px] rounded-full ${
                           isNight ? "bg-blue-700" : "bg-amber-400"
                         } border-2 border-white/20`}
                       />
@@ -318,7 +318,8 @@ const TimeBoxing = () => {
 
                   {/* Task Card */}
                   <div
-                    className={`flex-1 min-w-0 rounded-[18px] border px-4 pt-3.5 pb-4 shadow-lg ${colors.card}`}
+                    className={`manga-icon-picker flex-1 min-w-0 rounded-[18px] border px-4 pt-3.5 pb-4 shadow-lg ${
+                            isNight ? "border-blue-400/30 bg-blue-400/[0.07] ring-1 ring-blue-400/10" : "border-amber-400/30 bg-amber-400/[0.07] ring-1 ring-amber-400/10"}`}
                   >
                     {/* Card Header */}
                     <div className="flex items-center justify-between mb-3 gap-2">
@@ -337,10 +338,10 @@ const TimeBoxing = () => {
                         <button
                           type="button"
                           onClick={() => toggleExpand(block.id)}
-                          className="text-white/50 hover:text-white transition-transform"
+                          className="manga-no-press text-white/50 hover:text-white transition-transform"
                         >
                           <RiArrowDownSLine
-                            className={`text-base transition-transform  duration-300 ease-in-out ${
+                            className={`settings-icon text-base transition-transform  duration-300 ease-in-out ${
                               expandedId === block.id ? "rotate-180" : ""
                             }`}
                           />
@@ -351,9 +352,9 @@ const TimeBoxing = () => {
                     {/* Progress */}
                     <div className="flex items-center gap-2 mb-3">
                       {progress === 100 ? (
-                        <RiCheckboxCircleFill className="text-green-400 text-sm" />
+                        <RiCheckboxCircleFill className="text-green-400 text-sm settings-icon" />
                       ) : (
-                        <RiCheckboxBlankCircleLine className="text-white/50 text-sm" />
+                        <RiCheckboxBlankCircleLine className="text-white/50 text-sm settings-icon" />
                       )}
 
                       <span className="text-[10px] text-white/60">
@@ -362,7 +363,9 @@ const TimeBoxing = () => {
 
                       <div className="flex-1 h-1 rounded-full bg-white/10 overflow-hidden">
                         <div
-                          className={`h-full rounded-full ${colors.progress} transition-all`}
+                          className={`manga-divider h-full rounded-full ${
+                            isNight ? "bg-blue-700" : "bg-amber-400"
+                          } transition-all`}
                           style={{ width: `${progress}%` }}
                         />
                       </div>
@@ -392,16 +395,16 @@ const TimeBoxing = () => {
                               className="relative flex items-center gap-2.5 py-[5px] pl-7 rounded-lg transition-all"
                             >
                               <span
-                                className={`absolute left-[6px] top-0 w-px bg-white/20 ${
+                                className={`manga-divider absolute left-[6px] top-0 w-px bg-white/20 ${
                                   isLastSubtask ? "h-1/2" : "bottom-0"
                                 }`}
                               />
-                              <span className="absolute left-[6px] top-1/2 w-[17px] h-px bg-white/20" />
+                              <span className="manga-divider absolute left-[6px] top-1/2 w-[17px] h-px bg-white/20" />
 
                               {subtask.done ? (
-                                <RiCheckboxCircleFill className="text-green-400 text-base shrink-0" />
+                                <RiCheckboxCircleFill className="settings-icon text-green-400 text-base shrink-0" />
                               ) : (
-                                <RiCheckboxBlankCircleLine className="text-white/50 text-base shrink-0" />
+                                <RiCheckboxBlankCircleLine className="settings-icon text-white/50 text-base shrink-0" />
                               )}
 
                               <span
@@ -429,7 +432,7 @@ const TimeBoxing = () => {
               className="figma-glass-static ml-[82px] mt-2 rounded-[18px] border border-dashe  p-4"
             >
               <div className="flex items-center gap-2 mb-4">
-                <RiAddLine className="text-white/60 text-lg" />
+                <RiAddLine className="text-white/60 text-lg settings-icon" />
                 <span className="text-xs text-white/80">New Time Block</span>
               </div>
 
@@ -479,7 +482,7 @@ const TimeBoxing = () => {
                     className="figma-glass-static flex-1 flex items-center justify-between bg-white/[0.06] rounded-lg px-3 py-2 hover:bg-white/10 transition-colors shrink-0"
                   >
                     <span className="text-xs text-white/80">{startTime}</span>
-                    <RiArrowDownSLine className="text-white/50 text-base" />
+                    <RiArrowDownSLine className="text-white/50 text-base settings-icon" />
                   </button>
 
                   <span className="text-[10px] text-white/40">to</span>
@@ -495,7 +498,7 @@ const TimeBoxing = () => {
                     className="figma-glass-static flex-1 flex items-center justify-between bg-white/[0.06] rounded-lg px-3 py-2 hover:bg-white/10 transition-colors shrink-0"
                   >
                     <span className="text-xs text-white/80">{endTime}</span>
-                    <RiArrowDownSLine className="text-white/50 text-base" />
+                    <RiArrowDownSLine className="text-white/50 text-base settings-icon" />
                   </button>
                 </div>
 
@@ -550,7 +553,7 @@ const TimeBoxing = () => {
                   onChange={(e) => setNewSubtaskTitle(e.target.value)}
                   type="text"
                   placeholder="Add a subtask..."
-                  className={`flex-1 min-w-0 bg-white/[0.06] border rounded-lg px-3 py-2 text-xs text-white placeholder:text-white/50 outline-none transition-colors duration-200 focus:border-white/30 ${shakeSubtaskInput ? "animate-shake" : ""}`}
+                  className={`flex-1 min-w-0 bg-white/[0.06] rounded-lg px-3 py-2 text-xs text-white placeholder:text-white/50 outline-none transition-colors duration-200 focus:border-white/30 ${shakeSubtaskInput ? "animate-shake" : ""}`}
                 />
 
                 <button
@@ -558,7 +561,7 @@ const TimeBoxing = () => {
                   type="button"
                   className="figma-glass-static w-8 h-8 shrink-0 flex items-center justify-center rounded-lg bg-white/10 hover:bg-white/20 text-white/70 transition-colors"
                 >
-                  <RiAddLine className="text-base" />
+                  <RiAddLine className="text-base settings-icon" />
                 </button>
               </div>
 
@@ -567,9 +570,9 @@ const TimeBoxing = () => {
                   {newSubtasks.map((subtask) => (
                     <div
                       key={subtask.id}
-                      className="flex items-center gap-2 px-3 py-2 rounded-lg bg-white/[0.05]"
+                      className="tab-open-btn flex items-center gap-2 px-3 py-2 rounded-lg bg-white/[0.05]"
                     >
-                      <RiCheckboxBlankCircleLine className="text-white/50 text-sm" />
+                      <RiCheckboxBlankCircleLine className="text-white/50 text-sm settings-icon" />
 
                       <span className="text-xs text-white/80">
                         {subtask.title}

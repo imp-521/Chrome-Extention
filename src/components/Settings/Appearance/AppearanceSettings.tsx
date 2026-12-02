@@ -2,6 +2,7 @@ import WallpaperSettings from "./WallpaperSettings";
 import ThemeSettings from "./ThemeSettings";
 import TypographySettings from "./TypographySettings";
 import { Wallpaper } from "../settings.types";
+import AccentColorSettings from "./AccentColorSettings";
 
 type AppearanceSettingsProps = {
   wallpaper: Wallpaper;
@@ -9,6 +10,10 @@ type AppearanceSettingsProps = {
   onWallpaperReset: () => void;
   activeTheme: string;
   onThemeChange: (themeId: string) => void;
+  themeColors: string[];
+  onThemeColorsChange: (colors: string[]) => void;
+  themeTextColorIndex: number;
+  onThemeTextColorChange: (index: number) => void;
 };
 
 const AppearanceSettings = ({
@@ -16,7 +21,11 @@ const AppearanceSettings = ({
   onWallpaperPick,
   onWallpaperReset,
   activeTheme,
-  onThemeChange
+  onThemeChange,
+  themeColors,
+  onThemeColorsChange,
+  themeTextColorIndex,
+  onThemeTextColorChange,
 }: AppearanceSettingsProps) => {
   return (
     <div className="w-full flex flex-col">
@@ -32,10 +41,17 @@ const AppearanceSettings = ({
           />
         </div>
         <div>
-          <ThemeSettings 
-          activeTheme={activeTheme}
-          onThemeChange={onThemeChange}
-          
+          <ThemeSettings
+            activeTheme={activeTheme}
+            onThemeChange={onThemeChange}
+          />
+        </div>
+        <div>
+          <AccentColorSettings
+            themeColors={themeColors}
+            onThemeColorsChange={onThemeColorsChange}
+            themeTextColorIndex={themeTextColorIndex}
+            onThemeTextColorChange={onThemeTextColorChange}
           />
         </div>
       </div>

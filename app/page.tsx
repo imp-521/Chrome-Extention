@@ -24,6 +24,13 @@ const page = () => {
     name: "Default Wallpaper",
   });
   const [activeTheme, setActiveTheme] = useState("default");
+  const [accentColor, setAccentColor] = useState<string[]>([
+  "#E8D5FF",
+  "#B794F4",
+  "#805AD5",
+  "#44337A",
+  ]);
+  const [themeTextColorIndex, setThemeTextColorIndex] = useState<number>(2);
   const [isThemeLoading, setIsThemeLoading] = useState(false);
 
   const handleWallpaperPick = (fileOrWallpaper: File | Wallpaper) => {
@@ -45,19 +52,17 @@ const page = () => {
     setWallpaper(fileOrWallpaper);
   };
 
- const handleWallpaperReset = () => {
-  const selectedTheme = UI_THEMES.find(
-    (theme) => theme.id === activeTheme
-  );
+  const handleWallpaperReset = () => {
+    const selectedTheme = UI_THEMES.find((theme) => theme.id === activeTheme);
 
-  if (selectedTheme) {
-    setWallpaper({
-      type: "image",
-      dataUrl: selectedTheme.image,
-      name: selectedTheme.name,
-    });
-  }
-};
+    if (selectedTheme) {
+      setWallpaper({
+        type: "image",
+        dataUrl: selectedTheme.image,
+        name: selectedTheme.name,
+      });
+    }
+  };
 
   const handleThemeChange = (themeId: string) => {
     setActiveTheme(themeId);
@@ -88,6 +93,7 @@ const page = () => {
   return (
     <main
       data-theme={activeTheme}
+      style={{ "--theme-accent": accentColor } as React.CSSProperties}
       className="h-dvh w-full overflow-hidden relative"
     >
       {isThemeLoading && (
@@ -145,6 +151,10 @@ const page = () => {
             onWallpaperReset={handleWallpaperReset}
             activeTheme={activeTheme}
             onThemeChange={themeChange}
+            themeColors={accentColor}
+            onThemeColorsChange={setAccentColor}
+            themeTextColorIndex={themeTextColorIndex}
+            onThemeTextColorChange={setThemeTextColorIndex}
           />
         )}
       </div>

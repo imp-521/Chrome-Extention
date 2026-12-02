@@ -1,4 +1,4 @@
-import React, { useMemo, useState } from "react";
+import React, { useEffect, useMemo, useRef, useState } from "react";
 import { RiCloseLine } from "react-icons/ri";
 
 type IconPickerProps = {
@@ -28,6 +28,7 @@ const IconPicker = ({ onClose, onSelect, selectedIcon}: IconPickerProps) => {
   const [searchQuery, setSearchQuery] = useState("");
   const [customIcon, setCustomIcon] = useState("");
   const [activeCategory, setActiveCategory] = useState("All");
+  const popoverRef = useRef<HTMLDivElement>(null);
 
   const filteredIcons = useMemo(() => {
     return ICONS.filter((item) => {
@@ -49,8 +50,26 @@ const IconPicker = ({ onClose, onSelect, selectedIcon}: IconPickerProps) => {
     onClose();
     setCustomIcon("");
   };
+
+  useEffect(() => {
+  const handleClickOutside = (event: MouseEvent) => {
+    if (
+      popoverRef.current &&
+      !popoverRef.current.contains(event.target as Node)
+    ) {
+      onClose();
+    }
+  };
+
+  document.addEventListener("mousedown", handleClickOutside);
+
+  return () => {
+    document.removeEventListener("mousedown", handleClickOutside);
+  };
+}, [onClose]);
+
   return (
-    <div className="icon-picker manga-icon-picker absolute right-0 top-full z-50 w-65 h-[300px] rounded-2xl p-3 flex flex-col gap-2 border border-white/15 bg-slate-900 text-white shadow-2xl">
+    <div  ref={popoverRef} className="icon-picker manga-icon-picker absolute right-0 top-10 z-50 w-65 h-[300px] rounded-2xl p-3 flex flex-col gap-2 border border-white/15 bg-slate-900 text-white shadow-2xl">
       {/* Header */}
       <div className="flex items-center justify-between shrink-0">
         <span className="manga-picker-title text-[10px] uppercase tracking-wider font-bold">

@@ -18,6 +18,10 @@ type SettingsModalProps = {
   onWallpaperReset: () => void;
   activeTheme: string;
   onThemeChange: (themeId: string) => void;
+  themeColors : string[];
+  onThemeColorsChange : (colors:string[]) => void
+  themeTextColorIndex: number;
+  onThemeTextColorChange: (index: number) => void;
 };
 
 const settingsComponents: Record<
@@ -37,7 +41,11 @@ const SettingsModal = ({
   onWallpaperPick,
   onWallpaperReset,
   activeTheme,
-  onThemeChange
+  onThemeChange,
+  themeColors,
+  onThemeColorsChange,
+  themeTextColorIndex,
+  onThemeTextColorChange
 }: SettingsModalProps) => {
   const [activeTab, setActiveTab] = useState<SettingsTab>("appearance");
 
@@ -81,6 +89,10 @@ const SettingsModal = ({
                 onWallpaperReset={onWallpaperReset}
                 activeTheme={activeTheme}
                 onThemeChange={onThemeChange}
+                themeColors={themeColors}
+                onThemeColorsChange={onThemeColorsChange}
+                themeTextColorIndex={themeTextColorIndex}
+                onThemeTextColorChange={onThemeTextColorChange}
               />
             ) : (
               (() => {

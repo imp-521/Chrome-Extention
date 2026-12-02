@@ -284,3 +284,36 @@
   background: #444444 !important;
 }
 
+/* Manga - Range Menu Options */
+[data-theme="manga"] .manga-range-option {
+  background: transparent !important;
+  color: #1a1a1a !important;
+  transition: background-color 150ms ease;
+}
+
+/* Hover */
+[data-theme="manga"] .manga-range-option:hover {
+  background: #d6d6d6 !important;
+  color: #1a1a1a !important;
+}
+
+/* Active */
+[data-theme="manga"] .manga-range-option.active {
+  background: #1a1a1a !important;
+  color: #ffffff !important;
+}
+
+[data-theme="manga"] .manga-divider {
+  background-color: #1a1a1a !important;
+
+}
+
+/* Manga - Timeline Dots */
+[data-theme="manga"] .manga-timeline-dot.bg-blue-700 {
+  background-color: #1a1a1a !important;
+}
+
+[data-theme="manga"] .manga-timeline-dot.bg-amber-400 {
+  background-color: #1a1a1a !important;
+}
+

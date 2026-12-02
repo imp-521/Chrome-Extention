@@ -178,7 +178,7 @@ const StreakGrid = ({activeTheme} : StreakGridProps) => {
             <span>{stats.maxStreak}</span>
           </div>
 
-          <div className="relative" ref={rangeMenuRef}>
+          <div className="relative " ref={rangeMenuRef}>
             <button
               type="button"
               onClick={() => setRangeMenuOpen((prev) => !prev)}
@@ -193,21 +193,21 @@ const StreakGrid = ({activeTheme} : StreakGridProps) => {
               />
             </button>
             {rangeMenuOpen && (
-              <div className="absolute right-0 top-full mt-1.5 min-w-[110px] bg-black/90 backdrop-blur-xl border border-white/20 rounded-xl p-1 shadow-2xl z-50 flex flex-col gap-0.5">
+              <div className="absolute right-0 top-full mt-1.5 min-w-[110px] bg-black/90 backdrop-blur-xl border border-white/20 rounded-xl p-1 shadow-2xl z-50 flex flex-col gap-0.5 manga-icon-picker">
                 <button
                   type="button"
                   onClick={() => {
                     setRange("current");
                     setRangeMenuOpen(false);
                   }}
-                  className={`manga-no-press flex items-center justify-between gap-2 px-2.5 py-1.5 rounded-lg text-[11px] transition-colors cursor-pointer ${
+                  className={`manga-no-press flex items-center justify-between gap-2 px-2.5 py-1.5 rounded-lg text-[11px] transition-colors cursor-pointer manga-range-option ${
                     range === "current"
                       ? "bg-white/15 text-white"
                       : "text-white/70 hover:bg-white/10 hover:text-white"
                   }`}
                 >
-                  <span className="manga-text-white">Current</span>
-                  {range === "current" && <IoCheckmark className="text-xs" />}
+                  <span className="settings-icon">Current</span>
+                  {range === "current" && <IoCheckmark className="text-xs settings-icon" />}
                 </button>
 
                 <button
@@ -216,13 +216,13 @@ const StreakGrid = ({activeTheme} : StreakGridProps) => {
                     setRange("year");
                     setRangeMenuOpen(false);
                   }}
-                  className={`manga-no-press flex items-center justify-between gap-2 px-2.5 py-1.5 rounded-lg text-[11px] transition-colors cursor-pointer ${
+                  className={`manga-no-press flex items-center justify-between gap-2 px-2.5 py-1.5 rounded-lg text-[11px] transition-colors cursor-pointer manga-range-option ${
                     range === "year"
                       ? "bg-white/15 text-white"
                       : "text-white/70 hover:bg-white/10 hover:text-white"
                   }`}
                 >
-                  <span className="manga-text-white">This Year</span>
+                  <span className="settings-icon">This Year</span>
                   {range === "year" && <IoCheckmark className="text-xs" />}
                 </button>
               </div>

@@ -90,7 +90,7 @@ const WaterReminder = () => {
       </div>
       <div className="flex w-full h-full gap-3 items-center justify-center">
         {/* circle water */}
-        <div className="relative w-28 h-28 rounded-full overflow-hidden border border-white/80 flex items-center justify-center shrink-0">
+        <div className="tab-open-btn relative w-28 h-28 rounded-full overflow-hidden border border-white/80 flex items-center justify-center shrink-0">
           {/* water fill */}
           <div
             className="absolute bottom-0 left-0 right-0 transition-all duration-700 ease-out"

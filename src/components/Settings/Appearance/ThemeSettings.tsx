@@ -6,7 +6,10 @@ type ThemeSettingsProps = {
   onThemeChange: (themeId: string) => void;
 };
 
-const ThemeSettings = ({ activeTheme, onThemeChange }: ThemeSettingsProps) => {
+const ThemeSettings = ({
+  activeTheme,
+  onThemeChange,
+}: ThemeSettingsProps) => {
   return (
     <section className="w-full flex flex-col gap-4 figma-glass-static rounded-2xl p-5 shadow-lg">
       <div>
