@@ -3,6 +3,7 @@ import ThemeSettings from "./ThemeSettings";
 import TypographySettings from "./TypographySettings";
 import { Wallpaper } from "../settings.types";
 import AccentColorSettings from "./AccentColorSettings";
+import FontSizeScaling from "./FontSizeScaling";
 
 type AppearanceSettingsProps = {
   wallpaper: Wallpaper;
@@ -14,6 +15,8 @@ type AppearanceSettingsProps = {
   onThemeColorsChange: (colors: string[]) => void;
   themeTextColorIndex: number;
   onThemeTextColorChange: (index: number) => void;
+  activeFont: string;
+  onFontChange: (font: string) => void;
 };
 
 const AppearanceSettings = ({
@@ -26,6 +29,8 @@ const AppearanceSettings = ({
   onThemeColorsChange,
   themeTextColorIndex,
   onThemeTextColorChange,
+  activeFont,
+  onFontChange,
 }: AppearanceSettingsProps) => {
   return (
     <div className="w-full flex flex-col">
@@ -54,9 +59,17 @@ const AppearanceSettings = ({
             onThemeTextColorChange={onThemeTextColorChange}
           />
         </div>
+        <div>
+          <TypographySettings
+            activeFont={activeFont}
+            onFontChange={onFontChange}
+          />
+        </div>
+        <div>
+          <FontSizeScaling/>
+        </div>
+        
       </div>
-
-      {/* <TypographySettings /> */}
     </div>
   );
 };

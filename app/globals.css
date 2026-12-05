@@ -27,6 +27,41 @@
   src : url(/Bangers-Regular.ttf)
 }
 
+@font-face {
+  font-family : "Rajdhani";
+  src : url(/Rajdhani-Medium.ttf)
+}
+
+@font-face {
+  font-family : "Share Tech Mono";
+  src : url(/ShareTechMono-Regular.ttf)
+}
+
+@font-face {
+  font-family : "Playfair Display";
+  src : url(/PlayfairDisplaySC-Regular.ttf)
+}
+
+@font-face {
+  font-family : "Play";
+  src : url(/Play-Regular.ttf)
+}
+
+@font-face {
+  font-family : "Orbitron";
+  src : url(/Orbitron-VariableFont_wght.ttf-Regular.ttf)
+}
+
+@font-face {
+  font-family : "Fira Code";
+  src : url(/FiraCode-VariableFont_wght.ttf)
+}
+
+@font-face {
+  font-family : "Outfit";
+  src : url(/Outfit-VariableFont_wght.ttf)
+}
+
 @theme{
     --font-heathergreen: "Heathergreen";
     --font-Gilory-medium : "Gilory-Medium";

@@ -1,5 +1,6 @@
 
 import React from "react";
+import { FaArrowRight, FaCheck } from "react-icons/fa";
 
 type AccentColorSettingsProp = {
   themeColors: string[];
@@ -38,7 +39,7 @@ const AccentColorSettings = ({
   };
 
   return (
-    <div className="mt-4 w-full rounded-2xl p-5 shadow-lg figma-glass-static flex flex-col gap-5">
+    <div className="mt-1 w-full rounded-2xl p-5 shadow-lg figma-glass-static flex flex-col gap-5">
 
       {/* Header */}
       <div className="flex flex-col gap-1">
@@ -58,8 +59,10 @@ const AccentColorSettings = ({
             Preset Palettes
           </span>
 
-          <span className="text-[10px] opacity-50">
-            Light → Dark
+          <span className="text-[10px] opacity-50 flex items-center gap-1">
+            <span>Light</span>
+            <FaArrowRight />
+            <span>Dark</span>
           </span>
         </div>
 
@@ -163,8 +166,8 @@ const AccentColorSettings = ({
                 </span>
 
                 {selected && (
-                  <span className="ml-auto text-[10px] text-blue-500">
-                    ✓
+                  <span>
+                  <FaCheck className="ml-12 text-[10px] text-blue-500" />
                   </span>
                 )}
               </button>

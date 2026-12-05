@@ -25,13 +25,14 @@ const page = () => {
   });
   const [activeTheme, setActiveTheme] = useState("default");
   const [accentColor, setAccentColor] = useState<string[]>([
-  "#E8D5FF",
-  "#B794F4",
-  "#805AD5",
-  "#44337A",
+    "#E8D5FF",
+    "#B794F4",
+    "#805AD5",
+    "#44337A",
   ]);
   const [themeTextColorIndex, setThemeTextColorIndex] = useState<number>(2);
   const [isThemeLoading, setIsThemeLoading] = useState(false);
+  const [activeFont, setActiveFont] = useState("Outfit");
 
   const handleWallpaperPick = (fileOrWallpaper: File | Wallpaper) => {
     if (fileOrWallpaper instanceof File) {
@@ -155,6 +156,8 @@ const page = () => {
             onThemeColorsChange={setAccentColor}
             themeTextColorIndex={themeTextColorIndex}
             onThemeTextColorChange={setThemeTextColorIndex}
+            activeFont={activeFont}
+            onFontChange={setActiveFont}
           />
         )}
       </div>

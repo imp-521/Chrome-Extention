@@ -10,6 +10,7 @@ import TimeBoxingSettings from "./TimeBoxingSettings";
 import BackupSettings from "./BackupSettings";
 import { Wallpaper } from "./settings.types";
 import { FiSettings } from "react-icons/fi";
+import { StringifyOptions } from "querystring";
 
 type SettingsModalProps = {
   onClose: () => void;
@@ -22,6 +23,8 @@ type SettingsModalProps = {
   onThemeColorsChange : (colors:string[]) => void
   themeTextColorIndex: number;
   onThemeTextColorChange: (index: number) => void;
+  activeFont : string
+  onFontChange : (font : string) => void
 };
 
 const settingsComponents: Record<
@@ -45,7 +48,9 @@ const SettingsModal = ({
   themeColors,
   onThemeColorsChange,
   themeTextColorIndex,
-  onThemeTextColorChange
+  onThemeTextColorChange,
+  activeFont,
+  onFontChange
 }: SettingsModalProps) => {
   const [activeTab, setActiveTab] = useState<SettingsTab>("appearance");
 
@@ -93,6 +98,8 @@ const SettingsModal = ({
                 onThemeColorsChange={onThemeColorsChange}
                 themeTextColorIndex={themeTextColorIndex}
                 onThemeTextColorChange={onThemeTextColorChange}
+                activeFont={activeFont}
+                onFontChange={onFontChange}
               />
             ) : (
               (() => {

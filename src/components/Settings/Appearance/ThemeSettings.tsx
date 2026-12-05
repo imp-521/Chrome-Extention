@@ -13,8 +13,8 @@ const ThemeSettings = ({
   return (
     <section className="w-full flex flex-col gap-4 figma-glass-static rounded-2xl p-5 shadow-lg">
       <div>
-        <h3 className="font-bold">Themes</h3>
-        <p className="text-sm text-white/50">
+        <h4 className="font-bold text-sm">Themes</h4>
+        <p className="text-xs text-white/50">
           Choose a theme to customize your experience.
         </p>
       </div>
