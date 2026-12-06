@@ -19,7 +19,7 @@ type SettingsSidebarProps = {
 
 const tabs: { id: SettingsTab; label: string; icon: React.ElementType }[] = [
   { id: "appearance", label: "Appearance & Theme", icon: FiMonitor },
-  { id: "dashboard", label: "Dashboard", icon: FiGrid },
+  { id: "dashboard", label: "Focus & Reminders", icon: FiGrid },
   { id: "island", label: "Island", icon: FiLayers },
   { id: "shortcuts", label: "Shortcuts", icon: FiCommand },
   { id: "timeboxing", label: "Time Boxing", icon: FiClock },

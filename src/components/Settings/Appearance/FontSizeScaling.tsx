@@ -41,7 +41,7 @@ const FontSizeScaling = () => {
   const selectedSize = FONT_SIZES[activeSize];
 
   return (
-    <div className="w-full rounded-[28px] border border-white/20 bg-white/15 p-6 shadow-xl backdrop-blur-2xl flex flex-col gap-6">
+    <div className="w-full rounded-[28px]  p-6 figma-glass-static flex flex-col gap-6">
 
       {/* Header */}
       <div className="flex flex-col gap-1">
@@ -72,16 +72,16 @@ const FontSizeScaling = () => {
       </div>
 
       {/* Slider */}
-      <div className="relative px-3 pt-3">
+      <div className="relative px-2 pt-2">
 
         {/* Track */}
         <div className="absolute left-3 right-3 top-[18px] h-[3px] rounded-full bg-white/20" />
 
         {/* Progress */}
         <div
-          className="absolute left-3 top-[18px] h-[3px] rounded-full bg-white/80"
+          className="absolute left-3 right-3 top-[18px] h-[3px]  rounded-full bg-white/80"
           style={{
-            width: `${(activeSize / 4) * 100}%`,
+            width: `calc((100% - 24px) * ${activeSize / 4})`
           }}
         />
 
@@ -98,14 +98,12 @@ const FontSizeScaling = () => {
         />
 
         {/* Markers */}
-        <div className="pointer-events-none absolute left-3 right-3 top-[13px] flex justify-between">
+        <div className="pointer-events-none absolute left-3 right-3 top-[14px] flex justify-between">
           {FONT_SIZES.map((font, index) => (
             <div
               key={font.label}
-              className={`h-3 w-3 rounded-full border transition-all ${
-                activeSize === index
-                  ? "scale-125 border-white bg-white ring-4 ring-white/20"
-                  : index < activeSize
+              className={`h-3 w-3 rounded-full border transition-all${
+                    index < activeSize
                     ? "border-white bg-white"
                     : "border-white/40 bg-white/30"
               }`}

@@ -3,7 +3,7 @@ import { IoMdClose } from "react-icons/io";
 import { SettingsTab } from "./settings.types";
 import SettingsSidebar from "./SettingsSidebar";
 import AppearanceSettings from "./Appearance/AppearanceSettings";
-import DashboardSettings from "./DashboardSettings";
+
 import IslandSettings from "./IslandSettings";
 import ShortcutsSettings from "./ShortcutsSettings";
 import TimeBoxingSettings from "./TimeBoxingSettings";
@@ -11,6 +11,7 @@ import BackupSettings from "./BackupSettings";
 import { Wallpaper } from "./settings.types";
 import { FiSettings } from "react-icons/fi";
 import { StringifyOptions } from "querystring";
+import FocusAndReminders from "./Focus & Reminders/FocusAndReminders";
 
 type SettingsModalProps = {
   onClose: () => void;
@@ -31,7 +32,7 @@ const settingsComponents: Record<
   Exclude<SettingsTab, "appearance">,
   React.ComponentType
 > = {
-  dashboard: DashboardSettings,
+  dashboard: FocusAndReminders,
   island: IslandSettings,
   shortcuts: ShortcutsSettings,
   timeboxing: TimeBoxingSettings,
