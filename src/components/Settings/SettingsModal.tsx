@@ -4,8 +4,8 @@ import { SettingsTab } from "./settings.types";
 import SettingsSidebar from "./SettingsSidebar";
 import AppearanceSettings from "./Appearance/AppearanceSettings";
 
-import IslandSettings from "./IslandSettings";
-import ShortcutsSettings from "./ShortcutsSettings";
+import IslandSettings from "./SongPlayerSettings";
+import ShortcutsSettings from "./TaskbarShortcuts";
 import TimeBoxingSettings from "./TimeBoxingSettings";
 import BackupSettings from "./BackupSettings";
 import { Wallpaper } from "./settings.types";

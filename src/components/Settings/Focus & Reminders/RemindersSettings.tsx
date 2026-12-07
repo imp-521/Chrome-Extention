@@ -89,7 +89,6 @@ const RemindersSettings = () => {
               key={goal}
               type="button"
               onClick={() => setHydrationGoal(goal)}
-              aria-pressed={hydrationGoal === goal}
               className={`rounded-full border px-4 py-2 text-[11px] transition ${
                 hydrationGoal === goal
                   ? "border-white/40 bg-slate-700/70 text-white font-semibold"
@@ -123,8 +122,6 @@ const RemindersSettings = () => {
           onClick={() =>
             setWaterReminderEnabled((prev) => !prev)
           }
-          aria-label="Toggle water reminder sound notifications"
-          aria-pressed={waterReminderEnabled}
           className={`relative h-6 w-11 rounded-full transition-colors ${
             waterReminderEnabled
               ? "bg-indigo-400/40"
@@ -187,7 +184,6 @@ const RemindersSettings = () => {
                 type="button"
                 disabled={!hydrationTone}
                 onClick={handleTestHydrationSound}
-                aria-label="Test hydration reminder sound"
                 className="flex h-9 w-9 items-center justify-center rounded-full border border-white/20 text-white/70 transition hover:bg-white/10 disabled:cursor-not-allowed disabled:opacity-30"
               >
                 <FaPlay size={10} />

@@ -2,15 +2,13 @@ import React from "react";
 import { SettingsTab } from "./settings.types";
 import {
   FiMonitor,
-  FiGrid,
-  FiLayers,
   FiCommand,
   FiClock,
   FiDatabase,
   FiGithub,
-  FiMessageSquare,
   FiLinkedin,
 } from "react-icons/fi";
+import { CiMusicNote1 } from "react-icons/ci";
 
 type SettingsSidebarProps = {
   activeTab: SettingsTab;
@@ -19,9 +17,9 @@ type SettingsSidebarProps = {
 
 const tabs: { id: SettingsTab; label: string; icon: React.ElementType }[] = [
   { id: "appearance", label: "Appearance & Theme", icon: FiMonitor },
-  { id: "dashboard", label: "Focus & Reminders", icon: FiGrid },
-  { id: "island", label: "Island", icon: FiLayers },
-  { id: "shortcuts", label: "Shortcuts", icon: FiCommand },
+  { id: "dashboard", label: "Focus & Reminders", icon: FiClock },
+  { id: "island", label: "Song Player Settings", icon: CiMusicNote1 },
+  { id: "shortcuts", label: "Taskbar Shortcuts", icon: FiCommand },
   { id: "timeboxing", label: "Time Boxing", icon: FiClock },
   { id: "backup", label: "Backup", icon: FiDatabase },
 ];
