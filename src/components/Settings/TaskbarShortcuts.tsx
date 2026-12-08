@@ -208,7 +208,7 @@ const TaskbarShortcuts = () => {
           <button
             type="button"
             onClick={handleAddShortcut}
-            className="flex items-center gap-3 rounded-2xl bg-slate-800/80 px-4 py-3 text-xs font-semibold text-white/80 transition hover:bg-slate-700"
+            className="flex items-center gap-3 rounded-2xl px-4 py-3 text-xs font-semibold text-white/80 transition figma-glass-static"
           >
             <FiPlus size={16} />
             <span>Add Shortcut</span>
@@ -246,7 +246,7 @@ const TaskbarShortcuts = () => {
               </div>
 
               {/* Shortcut Icon */}
-              <div className="flex h-10 w-10 shrink-0 items-center justify-center overflow-hidden rounded-xl border border-white/20 bg-white/5">
+              <div className="flex h-10 w-10 shrink-0 items-center justify-center overflow-hidden rounded-xl border border-white/20 bg-white/5 figma-glass-static">
                 {shortcut.icon ? (
                   <img
                     src={shortcut.icon}
@@ -296,7 +296,7 @@ const TaskbarShortcuts = () => {
                 onClick={() =>
                   fileInputRefs.current[shortcut.id]?.click()
                 }
-                className="flex shrink-0 items-center gap-2 rounded-xl border border-white/20 bg-white/10 px-3 py-3 text-[11px] font-semibold text-white/60 transition hover:bg-white/15"
+                className="flex shrink-0 items-center gap-2 rounded-xl px-3 py-3 text-[11px] font-semibold text-white/60 transition hover:bg-white/15 figma-glass-static"
               >
                 <FiImage size={13} />
                 Upload Image
@@ -321,7 +321,6 @@ const TaskbarShortcuts = () => {
                 onClick={() =>
                   handleDeleteShortcut(shortcut.id)
                 }
-                aria-label={`Delete ${shortcut.name || "shortcut"}`}
                 className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl border border-white/10 text-white/40 transition hover:border-red-400/30 hover:bg-red-400/10 hover:text-red-400"
               >
                 <FiTrash2 size={14} />

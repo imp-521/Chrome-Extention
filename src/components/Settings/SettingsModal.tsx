@@ -12,6 +12,7 @@ import { Wallpaper } from "./settings.types";
 import { FiSettings } from "react-icons/fi";
 import { StringifyOptions } from "querystring";
 import FocusAndReminders from "./Focus & Reminders/FocusAndReminders";
+import ImportantTabsSettings from "./ImportantTabsSettings";
 
 type SettingsModalProps = {
   onClose: () => void;
@@ -35,6 +36,7 @@ const settingsComponents: Record<
   dashboard: FocusAndReminders,
   island: IslandSettings,
   shortcuts: ShortcutsSettings,
+  importantTabs:ImportantTabsSettings,
   timeboxing: TimeBoxingSettings,
   backup: BackupSettings,
 };

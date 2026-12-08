@@ -5,7 +5,8 @@ export type SettingsTab =
   | "island"
   | "shortcuts"
   | "timeboxing"
-  | "backup";
+  | "backup"
+  | "importantTabs";
 
 
   export type Wallpaper = {

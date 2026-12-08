@@ -9,6 +9,7 @@ import {
   FiLinkedin,
 } from "react-icons/fi";
 import { CiMusicNote1 } from "react-icons/ci";
+import { FaRegBookmark } from "react-icons/fa";
 
 type SettingsSidebarProps = {
   activeTab: SettingsTab;
@@ -20,6 +21,7 @@ const tabs: { id: SettingsTab; label: string; icon: React.ElementType }[] = [
   { id: "dashboard", label: "Focus & Reminders", icon: FiClock },
   { id: "island", label: "Song Player Settings", icon: CiMusicNote1 },
   { id: "shortcuts", label: "Taskbar Shortcuts", icon: FiCommand },
+  { id: "importantTabs", label: "Important Tabs", icon: FaRegBookmark },
   { id: "timeboxing", label: "Time Boxing", icon: FiClock },
   { id: "backup", label: "Backup", icon: FiDatabase },
 ];
