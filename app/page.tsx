@@ -8,6 +8,7 @@ import StartButton from "@/src/components/StartButton/StartButton";
 import React, { useState } from "react";
 import { UI_THEMES } from "@/src/Themes";
 import { BarLoader } from "react-spinners";
+import type { WidgetVisibilityState } from "@/src/components/Settings/settings.types";
 
 type Wallpaper = {
   type: "image" | "video";
@@ -33,6 +34,23 @@ const page = () => {
   const [themeTextColorIndex, setThemeTextColorIndex] = useState<number>(2);
   const [isThemeLoading, setIsThemeLoading] = useState(false);
   const [activeFont, setActiveFont] = useState("Outfit");
+  const [widgetVisibility, setWidgetVisibility] =
+    useState<WidgetVisibilityState>({
+      focus: true,
+      water: true,
+      song: true,
+      todo: true,
+      "important-tabs": true,
+      "time-boxing": true,
+      streak: true,
+    });
+
+  const handleToggleWidget = (id: keyof WidgetVisibilityState) => {
+    setWidgetVisibility((prev) => ({
+      ...prev,
+      [id]: !prev[id],
+    }));
+  };
 
   const handleWallpaperPick = (fileOrWallpaper: File | Wallpaper) => {
     if (fileOrWallpaper instanceof File) {
@@ -135,6 +153,7 @@ const page = () => {
             onClose={() => setShowDashboard(false)}
             onSettingsClick={() => setShowSettings(true)}
             activeTheme={activeTheme}
+            widgetVisibility={widgetVisibility}
           />
         ) : (
           <>
@@ -158,6 +177,8 @@ const page = () => {
             onThemeTextColorChange={setThemeTextColorIndex}
             activeFont={activeFont}
             onFontChange={setActiveFont}
+            widgetVisibility={widgetVisibility}
+            onToggleWidget={handleToggleWidget}
           />
         )}
       </div>

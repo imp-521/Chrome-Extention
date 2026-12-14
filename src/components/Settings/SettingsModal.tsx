@@ -1,18 +1,18 @@
+
 import React, { useState } from "react";
 import { IoMdClose } from "react-icons/io";
-import { SettingsTab } from "./settings.types";
+import { FiSettings } from "react-icons/fi";
+
+import { SettingsTab, Wallpaper } from "./settings.types";
+import type { WidgetVisibilityState } from "./settings.types";
+
 import SettingsSidebar from "./SettingsSidebar";
 import AppearanceSettings from "./Appearance/AppearanceSettings";
-
-import IslandSettings from "./SongPlayerSettings";
-import ShortcutsSettings from "./TaskbarShortcuts";
-import TimeBoxingSettings from "./TimeBoxingSettings";
-import BackupSettings from "./BackupSettings";
-import { Wallpaper } from "./settings.types";
-import { FiSettings } from "react-icons/fi";
-import { StringifyOptions } from "querystring";
 import FocusAndReminders from "./Focus & Reminders/FocusAndReminders";
+import SongPlayerSettings from "./SongPlayerSettings";
+import TaskbarShortcuts from "./TaskbarShortcuts";
 import ImportantTabsSettings from "./ImportantTabsSettings";
+import WidgetVisibility from "./WidgetVisibility";
 
 type SettingsModalProps = {
   onClose: () => void;
@@ -21,24 +21,14 @@ type SettingsModalProps = {
   onWallpaperReset: () => void;
   activeTheme: string;
   onThemeChange: (themeId: string) => void;
-  themeColors : string[];
-  onThemeColorsChange : (colors:string[]) => void
+  themeColors: string[];
+  onThemeColorsChange: (colors: string[]) => void;
   themeTextColorIndex: number;
   onThemeTextColorChange: (index: number) => void;
-  activeFont : string
-  onFontChange : (font : string) => void
-};
-
-const settingsComponents: Record<
-  Exclude<SettingsTab, "appearance">,
-  React.ComponentType
-> = {
-  dashboard: FocusAndReminders,
-  island: IslandSettings,
-  shortcuts: ShortcutsSettings,
-  importantTabs:ImportantTabsSettings,
-  timeboxing: TimeBoxingSettings,
-  backup: BackupSettings,
+  activeFont: string;
+  onFontChange: (font: string) => void;
+  widgetVisibility: WidgetVisibilityState;
+  onToggleWidget: (id: keyof WidgetVisibilityState) => void;
 };
 
 const SettingsModal = ({
@@ -53,9 +43,12 @@ const SettingsModal = ({
   themeTextColorIndex,
   onThemeTextColorChange,
   activeFont,
-  onFontChange
+  onFontChange,
+  widgetVisibility,
+  onToggleWidget,
 }: SettingsModalProps) => {
-  const [activeTab, setActiveTab] = useState<SettingsTab>("appearance");
+  const [activeTab, setActiveTab] =
+    useState<SettingsTab>("appearance");
 
   return (
     <div
@@ -63,34 +56,50 @@ const SettingsModal = ({
       onClick={onClose}
     >
       <div
-        className="settings-modal flex flex-col relative h-[80vh] w-[85vw] max-w-5xl rounded-2xl figma-glass-static text-white"
+        className="settings-modal relative flex h-[80vh] w-[85vw] max-w-5xl flex-col rounded-2xl figma-glass-static text-white"
         onClick={(event) => event.stopPropagation()}
         role="dialog"
         aria-modal="true"
         aria-labelledby="settings-title"
       >
-        <div className="settings-header w-full border-b border-white/10 p-4 flex items-center justify-between flex-row-reverse z-50">
+        {/* Header */}
+        <div className="settings-header z-50 flex w-full flex-row-reverse items-center justify-between border-b border-white/10 p-4">
           <button
             onClick={onClose}
-            className="cursor-pointer w-9 h-9 flex items-center justify-center rounded-full figma-glass-static text-white"
+            className="flex h-9 w-9 cursor-pointer items-center justify-center rounded-full figma-glass-static text-white"
             aria-label="Close settings"
           >
             <IoMdClose size={16} />
           </button>
 
-          <div className="flex flex-row-reverse gap-2 items-center">
-          <h2 id="settings-title" className="text-lg font-bold select-none">
-            Settings
-          </h2>
-          <div className="settings-icon w-9 h-9 flex items-center justify-center rounded-full bg-white/15 border border-white/20 text-white"><FiSettings /></div>
+          <div className="flex flex-row-reverse items-center gap-2">
+            <h2
+              id="settings-title"
+              className="select-none text-lg font-bold"
+            >
+              Settings
+            </h2>
+
+            <div className="settings-icon flex h-9 w-9 items-center justify-center rounded-full border border-white/20 bg-white/15 text-white">
+              <FiSettings />
+            </div>
           </div>
         </div>
 
+        {/* Sidebar + Content */}
         <div className="mt-0 flex min-h-0 flex-1">
-          <SettingsSidebar activeTab={activeTab} onTabChange={setActiveTab} />
 
+          {/* Sidebar */}
+          <SettingsSidebar
+            activeTab={activeTab}
+            onTabChange={setActiveTab}
+          />
+
+          {/* Settings Content */}
           <div className="min-w-0 flex-1 overflow-y-auto px-15 py-7 scrollbar-hide">
-            {activeTab === "appearance" ? (
+
+            {/* Appearance */}
+            {activeTab === "appearance" && (
               <AppearanceSettings
                 wallpaper={wallpaper}
                 onWallpaperPick={onWallpaperPick}
@@ -104,12 +113,36 @@ const SettingsModal = ({
                 activeFont={activeFont}
                 onFontChange={onFontChange}
               />
-            ) : (
-              (() => {
-                const ActiveSettingsComponent = settingsComponents[activeTab];
-                return <ActiveSettingsComponent />;
-              })()
             )}
+
+            {/* Focus & Reminders */}
+            {activeTab === "focusAndReminders" && (
+              <FocusAndReminders />
+            )}
+
+            {/* Song Player */}
+            {activeTab === "songPlayer" && (
+              <SongPlayerSettings />
+            )}
+
+            {/* Shortcuts */}
+            {activeTab === "shortcuts" && (
+              <TaskbarShortcuts />
+            )}
+
+            {/* Important Tabs */}
+            {activeTab === "importantTabs" && (
+              <ImportantTabsSettings />
+            )}
+
+            {/* Widget Visibility */}
+            {activeTab === "Visibility" && (
+              <WidgetVisibility
+                widgetVisibility={widgetVisibility}
+                onToggleWidget={onToggleWidget}
+              />
+            )}
+
           </div>
         </div>
       </div>

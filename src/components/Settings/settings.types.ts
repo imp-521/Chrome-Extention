@@ -1,11 +1,10 @@
 
 export type SettingsTab =
   | "appearance"
-  | "dashboard"
-  | "island"
+  | "focusAndReminders"
+  | "songPlayer"
   | "shortcuts"
-  | "timeboxing"
-  | "backup"
+  | "Visibility"
   | "importantTabs";
 
 
@@ -23,4 +22,14 @@ export type UITheme = {
   image: string;
   preview: string[];
   beta?: boolean;
+};
+
+export type WidgetVisibilityState = {
+  focus: boolean;
+  water: boolean;
+  song: boolean;
+  todo: boolean;
+  "important-tabs": boolean;
+  "time-boxing": boolean;
+  streak: boolean;
 };

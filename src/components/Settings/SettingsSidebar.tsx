@@ -4,12 +4,12 @@ import {
   FiMonitor,
   FiCommand,
   FiClock,
-  FiDatabase,
   FiGithub,
   FiLinkedin,
 } from "react-icons/fi";
 import { CiMusicNote1 } from "react-icons/ci";
 import { FaRegBookmark } from "react-icons/fa";
+import { MdOutlineWidgets } from "react-icons/md";
 
 type SettingsSidebarProps = {
   activeTab: SettingsTab;
@@ -18,12 +18,11 @@ type SettingsSidebarProps = {
 
 const tabs: { id: SettingsTab; label: string; icon: React.ElementType }[] = [
   { id: "appearance", label: "Appearance & Theme", icon: FiMonitor },
-  { id: "dashboard", label: "Focus & Reminders", icon: FiClock },
-  { id: "island", label: "Song Player Settings", icon: CiMusicNote1 },
+  { id: "focusAndReminders", label: "Focus & Reminders", icon: FiClock },
+  { id: "songPlayer", label: "Song Player Settings", icon: CiMusicNote1 },
   { id: "shortcuts", label: "Taskbar Shortcuts", icon: FiCommand },
   { id: "importantTabs", label: "Important Tabs", icon: FaRegBookmark },
-  { id: "timeboxing", label: "Time Boxing", icon: FiClock },
-  { id: "backup", label: "Backup", icon: FiDatabase },
+  { id: "Visibility", label: "Widget Visibility", icon: MdOutlineWidgets },
 ];
 
 const SettingsSidebar = ({ activeTab, onTabChange }: SettingsSidebarProps) => {

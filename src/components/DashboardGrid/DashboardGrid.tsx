@@ -7,6 +7,7 @@ import Todo from "../Todo/Todo";
 import StreakGrid from "../StreakGrid/StreakGrid";
 import ImportantTabs from "../ImportantTabs/ImportantTabs";
 import TimeBoxing from "../TimeBoxing/TimeBoxing";
+import type { WidgetVisibilityState } from "@/src/components/Settings/settings.types";
 
 type WidgetId =
   | "timer"
@@ -34,6 +35,7 @@ type Widget = {
 
 type DashboardGridProps = {
   activeTheme: string;
+  widgetVisibility : WidgetVisibilityState;
 };
 
 const laptopWidgets: Widget[] = [
@@ -314,7 +316,7 @@ const getDynamicGridSize = (
   return { rows, cols };
 };
 
-const DashboardGrid = ({activeTheme}: DashboardGridProps) => {
+const DashboardGrid = ({activeTheme, widgetVisibility}: DashboardGridProps) => {
   // in this state we are saving amount of rows and cols and also what device we are using
   const [grid, setGrid] = useState(() => {
     const width = typeof window === "undefined" ? 0 : window.innerWidth;

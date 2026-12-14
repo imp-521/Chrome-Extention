@@ -7,12 +7,14 @@ import {
   RiCheckboxCircleFill,
   RiCheckboxBlankCircleLine,
   RiFireFill,
+  RiDeleteBin6Line,
 } from "react-icons/ri";
 import TimePicker from "../TimePicker/TimePicker";
 import { storageGet, storageSet } from "@/src/utils/storage";
 import IconPicker from "../IconPicker/IconPicker";
 import { recordActivity, removeActivity } from "@/src/utils/activityStore";
 import { DiVim } from "react-icons/di";
+import { RxCross2 } from "react-icons/rx";
 
 type Subtask = {
   id: number;
@@ -81,6 +83,7 @@ const TimeBoxing = () => {
   const [isDuplicateTime, setIsDuplicateTime] = useState(false);
   const [isInvalidTime, setIsInvalidTime] = useState(false);
   const [isOverlappingTime, setIsOverlappingTime] = useState(false);
+  const [isDuplicateSubtask, setIsDuplicateSubtask] = useState(false);
 
   useEffect(() => {
     const loadBlocks = async () => {
@@ -239,6 +242,19 @@ const TimeBoxing = () => {
   const handleAddSubtask = () => {
     if (!newSubtaskTitle.trim()) return;
 
+    const isDuplicate = newSubtasks.some(
+      (subtask) =>
+        subtask.title.trim().toLowerCase() ===
+        newSubtaskTitle.trim().toLowerCase(),
+    );
+
+    if (isDuplicate) {
+      setIsDuplicateSubtask(true);
+      return;
+    }
+
+    setIsDuplicateSubtask(false);
+
     const newSubtask: Subtask = {
       id: Date.now(),
       title: newSubtaskTitle.trim(),
@@ -253,6 +269,47 @@ const TimeBoxing = () => {
     sun: RiSunLine,
   };
 
+  const handleDeleteBlock = (blockId: number) => {
+    setBlocks((prev) => prev.filter((block) => block.id !== blockId));
+
+    if (expandedId === blockId) {
+      setExpandedId(null);
+    }
+  };
+
+  const handleDeleteSubtask = (blockId: number, subtaskId: number) => {
+    const targetBlock = blocks.find((block) => block.id === blockId);
+
+    const isLastSubtask = targetBlock?.subtasks.length === 1;
+
+    setBlocks((prev) =>
+      prev.flatMap((block) => {
+        if (block.id !== blockId) {
+          return [block];
+        }
+
+        const updatedSubtasks = block.subtasks.filter(
+          (subtask) => subtask.id !== subtaskId,
+        );
+
+        // Delete Block if no subtasks remain
+        if (updatedSubtasks.length === 0) {
+          return [];
+        }
+
+        return [
+          {
+            ...block,
+            subtasks: updatedSubtasks,
+          },
+        ];
+      }),
+    );
+
+    if (isLastSubtask && expandedId === blockId) {
+      setExpandedId(null);
+    }
+  };
   return (
     <div className="figma-glass-static rounded-[26px] px-4 py-3 text-white font-gilroy-medium w-full h-full select-none flex flex-col shadow-2xl relative overflow-hidden">
       {/* Header */}
@@ -319,7 +376,10 @@ const TimeBoxing = () => {
                   {/* Task Card */}
                   <div
                     className={`manga-icon-picker flex-1 min-w-0 rounded-[18px] border px-4 pt-3.5 pb-4 shadow-lg ${
-                            isNight ? "border-blue-400/30 bg-blue-400/[0.07] ring-1 ring-blue-400/10" : "border-amber-400/30 bg-amber-400/[0.07] ring-1 ring-amber-400/10"}`}
+                      isNight
+                        ? "border-blue-400/30 bg-blue-400/[0.07] ring-1 ring-blue-400/10"
+                        : "border-amber-400/30 bg-amber-400/[0.07] ring-1 ring-amber-400/10"
+                    }`}
                   >
                     {/* Card Header */}
                     <div className="flex items-center justify-between mb-3 gap-2">
@@ -330,7 +390,7 @@ const TimeBoxing = () => {
                         </span>
                       </div>
 
-                      <div className="flex items-center gap-3">
+                      <div className="flex items-center gap-1">
                         <div className="text-[10px] text-white/50 whitespace-nowrap flex flex-col items-cetner">
                           <span>{block.startTime}</span>
                           <span> {block.endTime}</span>
@@ -345,6 +405,15 @@ const TimeBoxing = () => {
                               expandedId === block.id ? "rotate-180" : ""
                             }`}
                           />
+                        </button>
+                        {/* Delete Button */}
+                        <button
+                          type="button"
+                          onClick={() => handleDeleteBlock(block.id)}
+                          className="manga-no-press text-white/40 hover:text-white transition-colors"
+                          title="Delete Time Box"
+                        >
+                          <RxCross2 className="settings-icon text-xs" />
                         </button>
                       </div>
                     </div>
@@ -408,7 +477,7 @@ const TimeBoxing = () => {
                               )}
 
                               <span
-                                className={`text-xs ${
+                                className={`flex-1 text-xs ${
                                   subtask.done
                                     ? "text-white/40 line-through"
                                     : "text-white/80"
@@ -416,6 +485,18 @@ const TimeBoxing = () => {
                               >
                                 {subtask.title}
                               </span>
+
+                              <button
+                                type="button"
+                                onClick={(event) => {
+                                  event.stopPropagation();
+                                  handleDeleteSubtask(block.id, subtask.id);
+                                }}
+                                className="manga-no-press shrink-0 text-white/40 hover:text-white transition-colors"
+                                title="Delete Subtask"
+                              >
+                                <RxCross2 className="settings-icon text-xs" />
+                              </button>
                             </div>
                           );
                         })}
@@ -429,7 +510,7 @@ const TimeBoxing = () => {
           {isFormOpen && (
             <div
               ref={formRef}
-              className="figma-glass-static ml-[82px] mt-2 rounded-[18px] border border-dashe  p-4"
+              className="figma-glass-static ml-[82px] mt-2 rounded-[18px] p-4"
             >
               <div className="flex items-center gap-2 mb-4">
                 <RiAddLine className="text-white/60 text-lg settings-icon" />
@@ -547,10 +628,13 @@ const TimeBoxing = () => {
               </div>
 
               {/* Subtask */}
-              <div className="flex items-center gap-2 mb-4">
+              <div className={`flex items-center gap-2 ${isDuplicateSubtask ? "mb-1" : "mb-4"}`}>
                 <input
                   value={newSubtaskTitle}
-                  onChange={(e) => setNewSubtaskTitle(e.target.value)}
+                  onChange={(e) => {
+                    setNewSubtaskTitle(e.target.value);
+                    setIsDuplicateSubtask(false);
+                  }}
                   type="text"
                   placeholder="Add a subtask..."
                   className={`flex-1 min-w-0 bg-white/[0.06] rounded-lg px-3 py-2 text-xs text-white placeholder:text-white/50 outline-none transition-colors duration-200 focus:border-white/30 ${shakeSubtaskInput ? "animate-shake" : ""}`}
@@ -563,6 +647,14 @@ const TimeBoxing = () => {
                 >
                   <RiAddLine className="text-base settings-icon" />
                 </button>
+              </div>
+
+              <div>
+                {isDuplicateSubtask && (
+                  <div className="text-red-400 text-xs mb-1">
+                    A subtask with this title already exists!
+                  </div>
+                )}
               </div>
 
               {newSubtasks.length > 0 && (
