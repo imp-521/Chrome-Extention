@@ -9,14 +9,7 @@ import ImportantTabs from "../ImportantTabs/ImportantTabs";
 import TimeBoxing from "../TimeBoxing/TimeBoxing";
 import type { WidgetVisibilityState } from "@/src/components/Settings/settings.types";
 
-type WidgetId =
-  | "timer"
-  | "waterReminder"
-  | "todo"
-  | "importantTabs"
-  | "songPlayer"
-  | "timeBoxing"
-  | "streakGrid";
+type WidgetId = keyof WidgetVisibilityState;
 
 type Widget = {
   id: WidgetId;
@@ -40,7 +33,7 @@ type DashboardGridProps = {
 
 const laptopWidgets: Widget[] = [
   {
-    id: "timer",
+    id: "focus",
     title: "Pomodoro",
     col: 1,
     row: 1,
@@ -54,7 +47,7 @@ const laptopWidgets: Widget[] = [
     draggable: true,
   },
   {
-    id: "waterReminder",
+    id: "water",
     title: "Water Reminder",
     col: 1,
     row: 3,
@@ -82,7 +75,7 @@ const laptopWidgets: Widget[] = [
     draggable: true,
   },
   {
-    id: "importantTabs",
+    id: "important-tabs",
     title: "Important Tabs",
     col: 8,
     row: 1,
@@ -96,7 +89,7 @@ const laptopWidgets: Widget[] = [
     draggable: true,
   },
   {
-    id: "songPlayer",
+    id: "song",
     title: "Music Player",
     col: 5,
     row: 3,
@@ -110,7 +103,7 @@ const laptopWidgets: Widget[] = [
     draggable: true,
   },
   {
-    id: "timeBoxing",
+    id: "time-boxing",
     title: "Time Boxing",
     col: 12,
     row: 1,
@@ -124,7 +117,7 @@ const laptopWidgets: Widget[] = [
     draggable: true,
   },
   {
-    id: "streakGrid",
+    id: "streak",
     title: "Activity Streak",
     col: 5,
     row: 5,
@@ -141,7 +134,7 @@ const laptopWidgets: Widget[] = [
 
 const desktopWidgets: Widget[] = [
   {
-    id: "timer",
+    id: "focus",
     title: "Pomodoro",
     col: 1,
     row: 1,
@@ -155,7 +148,7 @@ const desktopWidgets: Widget[] = [
     draggable: true,
   },
   {
-    id: "waterReminder",
+    id: "water",
     title: "Water Reminder",
     col: 1,
     row: 3,
@@ -183,7 +176,7 @@ const desktopWidgets: Widget[] = [
     draggable: true,
   },
   {
-    id: "importantTabs",
+    id: "important-tabs",
     title: "Important Tabs",
     col: 9,
     row: 1,
@@ -197,7 +190,7 @@ const desktopWidgets: Widget[] = [
     draggable: true,
   },
   {
-    id: "songPlayer",
+    id: "song",
     title: "Music Player",
     col: 5,
     row: 3,
@@ -211,7 +204,7 @@ const desktopWidgets: Widget[] = [
     draggable: true,
   },
   {
-    id: "timeBoxing",
+    id: "time-boxing",
     title: "Time Boxing",
     col: 17,
     row: 1,
@@ -225,7 +218,7 @@ const desktopWidgets: Widget[] = [
     draggable: true,
   },
   {
-    id: "streakGrid",
+    id: "streak",
     title: "Activity Streak",
     col: 5,
     row: 5,
@@ -242,13 +235,13 @@ const desktopWidgets: Widget[] = [
 
 // we defenited this object to connect each id to each component
 const widgetsComponents: Partial<Record<WidgetId, React.ComponentType<any>>> = {
-  timer: Pomodoro,
-  waterReminder: WaterReminder,
-  songPlayer: SongPlayer,
+  focus: Pomodoro,
+  water: WaterReminder,
+  song: SongPlayer,
   todo: Todo,
-  streakGrid: StreakGrid,
-  importantTabs: ImportantTabs,
-  timeBoxing: TimeBoxing,
+  streak: StreakGrid,
+  "important-tabs": ImportantTabs,
+  "time-boxing": TimeBoxing,
 };
 
 // this is a fucntion that we use it  for finding out that the device is desktop or laptop
@@ -463,6 +456,7 @@ const DashboardGrid = ({activeTheme, widgetVisibility}: DashboardGridProps) => {
       className="w-full h-full grid gap-3 overflow-auto p-6"
     >
       {widgets.map((widget) => {
+        if (!widgetVisibility[widget.id]) return null;
         const Component = widgetsComponents[widget.id];
 
         // in this Variable we are saving the amount of cols that we have permition
@@ -490,7 +484,7 @@ const DashboardGrid = ({activeTheme, widgetVisibility}: DashboardGridProps) => {
             className=""
           >
             {Component ? (
-              widget.id === "streakGrid" ? (
+              widget.id === "streak" ? (
                 <StreakGrid activeTheme={activeTheme} />
               ) : (
                 <Component />

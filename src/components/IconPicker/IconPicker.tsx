@@ -1,10 +1,19 @@
 import React, { useEffect, useMemo, useRef, useState } from "react";
 import { RiCloseLine } from "react-icons/ri";
 
+import {
+  useFloating,
+  offset,
+  flip,
+  shift,
+  autoUpdate,
+} from "@floating-ui/react";
+
 type IconPickerProps = {
   onClose: () => void;
   onSelect: (icon: string) => void;
   selectedIcon: string;
+  referenceElement?: HTMLButtonElement | null;
 };
 
 const ICONS = [
@@ -14,21 +23,39 @@ const ICONS = [
   { icon: "🔥", name: "Fire", category: "Nature" },
   { icon: "🌈", name: "Rainbow", category: "Nature" },
   { icon: "🌻", name: "Sunflower", category: "Nature" },
+  { icon: "✨", name: "Sparkles", category: "Nature" },
 
   { icon: "📱", name: "Phone", category: "Objects" },
   { icon: "💻", name: "Laptop", category: "Objects" },
   { icon: "⌚", name: "Watch", category: "Objects" },
   { icon: "🎧", name: "Headphones", category: "Objects" },
+  { icon: "📚", name: "Books", category: "Objects" },
+  { icon: "🤖", name: "Robot", category: "Objects" },
+  { icon: "📰", name: "News", category: "Objects" },
 
   { icon: "🏃", name: "Running", category: "Activities" },
   { icon: "⚽", name: "Football", category: "Activities" },
 ];
 
-const IconPicker = ({ onClose, onSelect, selectedIcon}: IconPickerProps) => {
+const IconPicker = ({
+  onClose,
+  onSelect,
+  selectedIcon,
+  referenceElement,
+}: IconPickerProps) => {
   const [searchQuery, setSearchQuery] = useState("");
   const [customIcon, setCustomIcon] = useState("");
   const [activeCategory, setActiveCategory] = useState("All");
   const popoverRef = useRef<HTMLDivElement>(null);
+
+  const { refs, floatingStyles } = useFloating({
+    elements: {
+      reference: referenceElement ?? null,
+    },
+    placement: "right",
+    middleware: [offset(8), flip(), shift({ padding: 8 })],
+    whileElementsMounted: autoUpdate,
+  });
 
   const filteredIcons = useMemo(() => {
     return ICONS.filter((item) => {
@@ -52,24 +79,31 @@ const IconPicker = ({ onClose, onSelect, selectedIcon}: IconPickerProps) => {
   };
 
   useEffect(() => {
-  const handleClickOutside = (event: MouseEvent) => {
-    if (
-      popoverRef.current &&
-      !popoverRef.current.contains(event.target as Node)
-    ) {
-      onClose();
-    }
-  };
+    const handleClickOutside = (event: MouseEvent) => {
+      if (
+        popoverRef.current &&
+        !popoverRef.current.contains(event.target as Node)
+      ) {
+        onClose();
+      }
+    };
 
-  document.addEventListener("mousedown", handleClickOutside);
+    document.addEventListener("mousedown", handleClickOutside);
 
-  return () => {
-    document.removeEventListener("mousedown", handleClickOutside);
-  };
-}, [onClose]);
+    return () => {
+      document.removeEventListener("mousedown", handleClickOutside);
+    };
+  }, [onClose]);
 
   return (
-    <div  ref={popoverRef} className="icon-picker manga-icon-picker absolute right-0 top-10 z-50 w-65 h-[300px] rounded-2xl p-3 flex flex-col gap-2 border border-white/15 bg-slate-900 text-white shadow-2xl">
+    <div
+      ref={(node) => {
+        popoverRef.current = node;
+        refs.setFloating(node);
+      }}
+      style={floatingStyles}
+      className={`icon-picker manga-icon-picker absolute right-0 top-10 z-50 w-65 h-[300px] rounded-2xl p-3 flex flex-col gap-2 border border-white/15 bg-slate-900 text-white shadow-2xl`}
+    >
       {/* Header */}
       <div className="flex items-center justify-between shrink-0">
         <span className="manga-picker-title text-[10px] uppercase tracking-wider font-bold">
@@ -146,14 +180,14 @@ const IconPicker = ({ onClose, onSelect, selectedIcon}: IconPickerProps) => {
       </div>
 
       {/* Icons Grid */}
-      <div className="grid grid-cols-6 gap-1 overflow-y-auto flex-1 content-start">
+      <div className="grid grid-cols-6 gap-1 overflow-y-auto flex-1 content-start scrollbar-hide">
         {filteredIcons.map((item, index) => (
           <button
             key={index}
             type="button"
             onClick={() => {
-            onSelect(item.icon);
-            onClose();
+              onSelect(item.icon);
+              onClose();
             }}
             className={`manga-picker-item manga-no-press aspect-square rounded-lg flex items-center justify-center text-lg transition-colors ${
               selectedIcon === item.icon
