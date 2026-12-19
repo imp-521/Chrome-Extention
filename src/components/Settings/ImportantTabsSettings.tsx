@@ -12,19 +12,15 @@ import {
   FiCornerDownRight,
   FiX,
 } from "react-icons/fi";
+import type {
+  TabBundle,
+  TabLink,
+} from "@/src/components/Settings/settings.types";
 
-type TabLink = {
-  id: number;
-  name: string;
-  url: string;
-};
-
-type TabBundle = {
-  id: number;
-  name: string;
-  icon: string;
-  links: TabLink[];
-};
+type ImportantTabsSettingsProps ={
+  importantTabs: TabBundle[]
+  setImportantTabs: React.Dispatch<React.SetStateAction<TabBundle[]>>;
+}
 
 type SortableBundleProps = {
   id: number;
@@ -48,35 +44,7 @@ function SortableBundle({ id, index, children }: SortableBundleProps) {
   );
 }
 
-const DEFAULT_BUNDLES: TabBundle[] = [
-  {
-    id: 1,
-    name: "Study",
-    icon: "📚",
-    links: [],
-  },
-  {
-    id: 2,
-    name: "AI Engineering",
-    icon: "🤖",
-    links: [],
-  },
-  {
-    id: 3,
-    name: "DSA (LeetCode & CP)",
-    icon: "💻",
-    links: [],
-  },
-  {
-    id: 4,
-    name: "News",
-    icon: "📰",
-    links: [],
-  },
-];
-
-const ImportantTabsSettings = () => {
-  const [bundles, setBundles] = useState<TabBundle[]>(DEFAULT_BUNDLES);
+const ImportantTabsSettings = ({importantTabs, setImportantTabs} : ImportantTabsSettingsProps) => {
   const [expandedId, setExpandedId] = useState<number | null>(null);
   const [activeIconPickerId, setActiveIconPickerId] = useState<number | null>(
     null,
@@ -85,7 +53,7 @@ const ImportantTabsSettings = () => {
     useState<HTMLButtonElement | null>(null);
   // Change Bundle Name
   const handleNameChange = (id: number, newName: string) => {
-    setBundles((prev) =>
+    setImportantTabs((prev) =>
       prev.map((bundle) =>
         bundle.id === id ? { ...bundle, name: newName } : bundle,
       ),
@@ -94,7 +62,7 @@ const ImportantTabsSettings = () => {
 
   // Delete Bundle
   const handleDeleteBundle = (id: number) => {
-    setBundles((prev) => prev.filter((bundle) => bundle.id !== id));
+    setImportantTabs((prev) => prev.filter((bundle) => bundle.id !== id));
 
     if (expandedId === id) {
       setExpandedId(null);
@@ -110,7 +78,7 @@ const ImportantTabsSettings = () => {
       links: [],
     };
 
-    setBundles((prev) => [...prev, newBundle]);
+    setImportantTabs((prev) => [...prev, newBundle]);
     setExpandedId(newBundle.id);
   };
 
@@ -127,7 +95,7 @@ const ImportantTabsSettings = () => {
       url: "https://",
     };
 
-    setBundles((prev) =>
+    setImportantTabs((prev) =>
       prev.map((bundle) =>
         bundle.id === bundleId
           ? {
@@ -146,7 +114,7 @@ const ImportantTabsSettings = () => {
     field: "name" | "url",
     value: string,
   ) => {
-    setBundles((prev) =>
+    setImportantTabs((prev) =>
       prev.map((bundle) =>
         bundle.id === bundleId
           ? {
@@ -162,7 +130,7 @@ const ImportantTabsSettings = () => {
 
   // Delete Link
   const handleDeleteLink = (bundleId: number, linkId: number) => {
-    setBundles((prev) =>
+    setImportantTabs((prev) =>
       prev.map((bundle) =>
         bundle.id === bundleId
           ? {
@@ -198,11 +166,11 @@ const ImportantTabsSettings = () => {
           onDragEnd={(event) => {
             if (event.canceled) return;
 
-            setBundles((items) => move(items, event));
+            setImportantTabs((items) => move(items, event));
           }}
         >
           <div className="flex flex-col gap-4">
-            {bundles.map((bundle, index) => (
+            {importantTabs.map((bundle, index) => (
               <SortableBundle key={bundle.id} id={bundle.id} index={index}>
                 {/* Bundle Card */}
                 <div
@@ -234,7 +202,7 @@ const ImportantTabsSettings = () => {
                         selectedIcon={bundle.icon}
                         onClose={() => setActiveIconPickerId(null)}
                         onSelect={(icon) => {
-                          setBundles((prev) =>
+                          setImportantTabs((prev) =>
                             prev.map((item) =>
                               item.id === bundle.id ? { ...item, icon } : item,
                             ),
@@ -286,7 +254,7 @@ const ImportantTabsSettings = () => {
                     {/* Links List */}
                     <div className="flex flex-col gap-2">
                       {bundle.links.map((link) => (
-                        <div key={link.id} className="flex items-center gap-2">
+                        <div key={link.id} className="flex items-center gap-2 mb-2">
                           {/* Link Icon */}
                           <div className="flex w-5 shrink-0 items-center justify-center text-white/30">
                             <FiCornerDownRight size={14} />

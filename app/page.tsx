@@ -5,10 +5,19 @@ import SettingsModal from "@/src/components/Settings/SettingsModal";
 import SettingsButton from "@/src/components/SettingsButton/SettingsButton";
 import Shortcuts from "@/src/components/Shortcuts/Shortcuts";
 import StartButton from "@/src/components/StartButton/StartButton";
-import React, { useState } from "react";
+import React, { useEffect, useState } from "react";
 import { UI_THEMES } from "@/src/Themes";
 import { BarLoader } from "react-spinners";
-import type { WidgetVisibilityState } from "@/src/components/Settings/settings.types";
+import {
+  DEFAULT_BUNDLES,
+  type TabBundle,
+  type WidgetVisibilityState,
+} from "@/src/components/Settings/settings.types";
+import { storageGet, storageSet } from "@/src/utils/storage";
+import {
+  DEFAULT_SHORTCUTS,
+  type Shortcut,
+} from "@/src/components/Settings/settings.types";
 
 type Wallpaper = {
   type: "image" | "video";
@@ -44,6 +53,16 @@ const page = () => {
       "time-boxing": true,
       streak: true,
     });
+  const [importantTabs, setImportantTabs] =
+    useState<TabBundle[]>(DEFAULT_BUNDLES);
+  const [isImportantTabsLoaded, setIsImportantTabsLoaded] = useState(false);
+  const [isWidgetVisibilityLoaded, setIsWidgetVisibilityLoaded] =
+    useState(false);
+  const [shortcuts, setShortcuts] = useState<Shortcut[]>(DEFAULT_SHORTCUTS);
+
+
+
+
 
   const handleToggleWidget = (id: keyof WidgetVisibilityState) => {
     setWidgetVisibility((prev) => ({
@@ -109,6 +128,55 @@ const page = () => {
     setIsThemeLoading(false);
   };
 
+  // saving important tabs information
+  useEffect(() => {
+    const loadImportantTabs = async () => {
+      const savedTabs = await storageGet("importantTabs");
+
+      if (Array.isArray(savedTabs)) {
+        setImportantTabs(savedTabs as TabBundle[]);
+      }
+
+      setIsImportantTabsLoaded(true);
+    };
+
+    loadImportantTabs();
+  }, []);
+
+  useEffect(() => {
+    if (!isImportantTabsLoaded) return;
+
+    storageSet("importantTabs", importantTabs);
+  }, [importantTabs, isImportantTabsLoaded]);
+
+  // saving vidget visibility 
+  useEffect(() => {
+    const loadWidgetVisibility = async () => {
+      const savedVisibility = await storageGet("widgetVisibility");
+
+      if (
+        savedVisibility &&
+        typeof savedVisibility === "object" &&
+        !Array.isArray(savedVisibility)
+      ) {
+        setWidgetVisibility({
+          ...widgetVisibility,
+          ...savedVisibility,
+        });
+      }
+
+      setIsWidgetVisibilityLoaded(true);
+    };
+
+    loadWidgetVisibility();
+  }, []);
+
+  useEffect(() => {
+    if (!isWidgetVisibilityLoaded) return;
+
+    storageSet("widgetVisibility", widgetVisibility);
+  }, [widgetVisibility, isWidgetVisibilityLoaded]);
+
   return (
     <main
       data-theme={activeTheme}
@@ -154,6 +222,8 @@ const page = () => {
             onSettingsClick={() => setShowSettings(true)}
             activeTheme={activeTheme}
             widgetVisibility={widgetVisibility}
+            importantTabs={importantTabs}
+            setImportantTabs={setImportantTabs}
           />
         ) : (
           <>
@@ -179,6 +249,10 @@ const page = () => {
             onFontChange={setActiveFont}
             widgetVisibility={widgetVisibility}
             onToggleWidget={handleToggleWidget}
+            importantTabs={importantTabs}
+            setImportantTabs={setImportantTabs}
+            shortcuts={shortcuts}
+            setShortcuts={setShortcuts}
           />
         )}
       </div>

@@ -3,11 +3,15 @@ import { IoIosClose } from "react-icons/io";
 import SettingsButton from "../SettingsButton/SettingsButton";
 import DashboardGrid from "../DashboardGrid/DashboardGrid";
 import type { WidgetVisibilityState } from "@/src/components/Settings/settings.types";
+import {TabBundle} from "@/src/components/Settings/settings.types"
+
 type dashboardProps = {
   onClose: () => void;
   onSettingsClick: () => void;
   activeTheme: string;
   widgetVisibility: WidgetVisibilityState;
+  setImportantTabs: React.Dispatch<React.SetStateAction<TabBundle[]>>;
+  importantTabs: TabBundle[];
 };
 
 const Dashboard = ({
@@ -15,6 +19,8 @@ const Dashboard = ({
   onSettingsClick,
   activeTheme,
   widgetVisibility,
+  importantTabs,
+  setImportantTabs
 }: dashboardProps) => {
   return (
     <div className="w-full h-full relative">
@@ -28,6 +34,8 @@ const Dashboard = ({
       <DashboardGrid
         activeTheme={activeTheme}
         widgetVisibility={widgetVisibility}
+        importantTabs={importantTabs}
+        setImportantTabs={setImportantTabs}
       />
     </div>
   );

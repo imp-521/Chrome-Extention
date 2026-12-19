@@ -13,6 +13,9 @@ import SongPlayerSettings from "./SongPlayerSettings";
 import TaskbarShortcuts from "./TaskbarShortcuts";
 import ImportantTabsSettings from "./ImportantTabsSettings";
 import WidgetVisibility from "./WidgetVisibility";
+import {TabBundle} from "@/src/components/Settings/settings.types"
+import type { Shortcut } from "@/src/components/Settings/settings.types";
+
 
 type SettingsModalProps = {
   onClose: () => void;
@@ -29,6 +32,10 @@ type SettingsModalProps = {
   onFontChange: (font: string) => void;
   widgetVisibility: WidgetVisibilityState;
   onToggleWidget: (id: keyof WidgetVisibilityState) => void;
+  setImportantTabs: React.Dispatch<React.SetStateAction<TabBundle[]>>;
+  importantTabs: TabBundle[];
+  shortcuts: Shortcut[];
+  setShortcuts: React.Dispatch<React.SetStateAction<Shortcut[]>>;
 };
 
 const SettingsModal = ({
@@ -46,6 +53,10 @@ const SettingsModal = ({
   onFontChange,
   widgetVisibility,
   onToggleWidget,
+  importantTabs,
+  setImportantTabs,
+  shortcuts,
+  setShortcuts
 }: SettingsModalProps) => {
   const [activeTab, setActiveTab] =
     useState<SettingsTab>("appearance");
@@ -127,12 +138,18 @@ const SettingsModal = ({
 
             {/* Shortcuts */}
             {activeTab === "shortcuts" && (
-              <TaskbarShortcuts />
+              <TaskbarShortcuts
+              shortcuts={shortcuts}
+              setShortcuts={setShortcuts}
+              />
             )}
 
             {/* Important Tabs */}
             {activeTab === "importantTabs" && (
-              <ImportantTabsSettings />
+              <ImportantTabsSettings
+                importantTabs={importantTabs}
+                setImportantTabs={setImportantTabs}
+              />
             )}
 
             {/* Widget Visibility */}

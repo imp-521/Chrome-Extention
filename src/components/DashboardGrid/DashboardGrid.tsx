@@ -8,6 +8,7 @@ import StreakGrid from "../StreakGrid/StreakGrid";
 import ImportantTabs from "../ImportantTabs/ImportantTabs";
 import TimeBoxing from "../TimeBoxing/TimeBoxing";
 import type { WidgetVisibilityState } from "@/src/components/Settings/settings.types";
+import { TabBundle } from "@/src/components/Settings/settings.types";
 
 type WidgetId = keyof WidgetVisibilityState;
 
@@ -28,7 +29,9 @@ type Widget = {
 
 type DashboardGridProps = {
   activeTheme: string;
-  widgetVisibility : WidgetVisibilityState;
+  widgetVisibility: WidgetVisibilityState;
+  setImportantTabs: React.Dispatch<React.SetStateAction<TabBundle[]>>;
+  importantTabs: TabBundle[];
 };
 
 const laptopWidgets: Widget[] = [
@@ -309,7 +312,12 @@ const getDynamicGridSize = (
   return { rows, cols };
 };
 
-const DashboardGrid = ({activeTheme, widgetVisibility}: DashboardGridProps) => {
+const DashboardGrid = ({
+  activeTheme,
+  widgetVisibility,
+  importantTabs,
+  setImportantTabs,
+}: DashboardGridProps) => {
   // in this state we are saving amount of rows and cols and also what device we are using
   const [grid, setGrid] = useState(() => {
     const width = typeof window === "undefined" ? 0 : window.innerWidth;
@@ -486,6 +494,10 @@ const DashboardGrid = ({activeTheme, widgetVisibility}: DashboardGridProps) => {
             {Component ? (
               widget.id === "streak" ? (
                 <StreakGrid activeTheme={activeTheme} />
+              ) : widget.id === "important-tabs" ? (
+                <ImportantTabs
+                  importantTabs={importantTabs}
+                />
               ) : (
                 <Component />
               )
