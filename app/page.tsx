@@ -227,7 +227,7 @@ const page = () => {
           />
         ) : (
           <>
-            <Shortcuts />
+            <Shortcuts shortcuts={shortcuts}/>
             <StartButton onStart={() => setShowDashboard(true)} />
             <SettingsButton onClick={() => setShowSettings(true)} />
           </>

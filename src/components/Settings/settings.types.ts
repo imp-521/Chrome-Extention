@@ -70,7 +70,7 @@ export type Shortcut = {
   id: number;
   name: string;
   url: string;
-  icon: IconType | string | null;
+  icon: string | null;
 };
 
 export const DEFAULT_SHORTCUTS: Shortcut[] = [
@@ -78,36 +78,36 @@ export const DEFAULT_SHORTCUTS: Shortcut[] = [
     id: 1,
     name: "ChatGPT",
     url: "https://chatgpt.com/",
-    icon: AiOutlineOpenAI,
+    icon: "chatgpt",
   },
   {
     id: 2,
     name: "Gemini",
     url: "https://gemini.google.com/",
-    icon: SiGooglegemini,
+    icon: "gemini",
   },
   {
     id: 3,
     name: "Claude",
     url: "https://claude.ai/",
-    icon: SiClaude,
+    icon: "claude",
   },
   {
     id: 4,
     name: "Copilot",
     url: "https://copilot.microsoft.com/",
-    icon: SiGithubcopilot,
+    icon: "copilot",
   },
   {
     id: 5,
     name: "Perplexity",
     url: "https://www.perplexity.ai/",
-    icon: SiPerplexity,
+    icon: "perplexity",
   },
   {
     id: 6,
     name: "DeepSeek",
     url: "https://chat.deepseek.com/",
-    icon: SiDeepseek,
+    icon: "deepseek",
   },
 ];

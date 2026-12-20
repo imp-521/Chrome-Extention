@@ -1,5 +1,6 @@
 "use client";
 
+import type { IconType } from "react-icons";
 import React, { useRef, useState } from "react";
 import { FiMove, FiPlus, FiImage, FiTrash2 } from "react-icons/fi";
 import {
@@ -7,10 +8,49 @@ import {
   type Shortcut,
 } from "@/src/components/Settings/settings.types";
 import IconPicker from "../IconPicker/IconPicker";
+import { AiOutlineOpenAI } from "react-icons/ai";
+import { SiClaude, SiDeepseek, SiGithubcopilot, SiGooglegemini, SiPerplexity } from "react-icons/si";
+import { DragDropProvider } from "@dnd-kit/react";
+import { useSortable } from "@dnd-kit/react/sortable";
+import { move } from "@dnd-kit/helpers";
+
+
+type SortableShortcutProps = {
+  id: number;
+  index: number;
+  children: React.ReactNode;
+};
+
+const SortableShortcut = ({
+  id,
+  index,
+  children,
+}: SortableShortcutProps) => {
+  const { ref, isDragging } = useSortable({ id, index });
+
+  return (
+    <div
+      ref={ref}
+      className={`flex flex-wrap items-center gap-2 rounded-2xl bg-black/30 p-3 transition ${isDragging ? "opacity-40" : "opacity-100"
+        }`}
+    >
+      {children}
+    </div>
+  );
+};
 
 type TaskbarShortcutsProps = {
   shortcuts: Shortcut[];
   setShortcuts: React.Dispatch<React.SetStateAction<Shortcut[]>>;
+};
+
+const shortcutIcons: Record<string, IconType> = {
+  chatgpt: AiOutlineOpenAI,
+  gemini: SiGooglegemini,
+  claude: SiClaude,
+  copilot: SiGithubcopilot,
+  perplexity: SiPerplexity,
+  deepseek: SiDeepseek,
 };
 
 const TaskbarShortcuts = ({
@@ -24,8 +64,8 @@ const TaskbarShortcuts = ({
   // File Input Refs
   const fileInputRefs = useRef<Record<number, HTMLInputElement | null>>({});
 
-  // Dragged Shortcut ID
-  const [draggedId, setDraggedId] = useState<number | null>(null);
+  const [referenceElement, setReferenceElement] =
+    useState<HTMLButtonElement | null>(null);
 
   // Handle Shortcut Changes
   const handleShortcutChange = (
@@ -90,53 +130,6 @@ const TaskbarShortcuts = ({
     event.target.value = "";
   };
 
-  // Drag Start
-  const handleDragStart = (
-    event: React.DragEvent<HTMLDivElement>,
-    id: number,
-  ) => {
-    setDraggedId(id);
-    event.dataTransfer.effectAllowed = "move";
-  };
-
-  // Drag Over
-  const handleDragOver = (event: React.DragEvent<HTMLDivElement>) => {
-    event.preventDefault();
-  };
-
-  // Drop Shortcut
-  const handleDrop = (
-    event: React.DragEvent<HTMLDivElement>,
-    targetId: number,
-  ) => {
-    event.preventDefault();
-
-    if (draggedId === null || draggedId === targetId) return;
-
-    setShortcuts((prev) => {
-      const draggedIndex = prev.findIndex(
-        (shortcut) => shortcut.id === draggedId,
-      );
-
-      const targetIndex = prev.findIndex(
-        (shortcut) => shortcut.id === targetId,
-      );
-
-      if (draggedIndex === -1 || targetIndex === -1) {
-        return prev;
-      }
-
-      const updatedShortcuts = [...prev];
-
-      const [draggedShortcut] = updatedShortcuts.splice(draggedIndex, 1);
-
-      updatedShortcuts.splice(targetIndex, 0, draggedShortcut);
-
-      return updatedShortcuts;
-    });
-
-    setDraggedId(null);
-  };
 
   const handleIconSelect = (id: number, icon: string) => {
     setShortcuts((prev) =>
@@ -185,126 +178,128 @@ const TaskbarShortcuts = ({
 
         {/* Shortcuts List */}
         <div className="space-y-3">
-          {shortcuts.map((shortcut) => (
-            <div
-              key={shortcut.id}
-              draggable
-              onDragStart={(event) => handleDragStart(event, shortcut.id)}
-              onDragOver={handleDragOver}
-              onDrop={(event) => handleDrop(event, shortcut.id)}
-              onDragEnd={() => setDraggedId(null)}
-              className={`flex flex-wrap items-center gap-2 rounded-2xl bg-black/30 p-3 transition ${
-                draggedId === shortcut.id ? "opacity-40" : "opacity-100"
-              }`}
-            >
-              {/* Drag Handle */}
-              <div className="flex h-9 w-7 shrink-0 cursor-grab items-center justify-center text-white/30 active:cursor-grabbing">
-                <FiMove size={15} />
-              </div>
-
-              {/* Shortcut Icon */}
-              <div className="flex h-10 w-10 shrink-0 items-center justify-center overflow-hidden rounded-xl border border-white/20 bg-white/5 figma-glass-static">
-                {typeof shortcut.icon === "string" ? (
-                  <img
-                    src={shortcut.icon}
-                    alt={`${shortcut.name} icon`}
-                    className="h-full w-full object-cover"
-                  />
-                ) : shortcut.icon ? (
-                  (() => {
-                    const Icon = shortcut.icon;
-                    return <Icon size={22} className="text-white" />;
-                  })()
-                ) : (
-                  <span className="text-lg font-semibold text-white/70">
-                    {shortcut.name.charAt(0).toUpperCase() || "?"}
-                  </span>
-                )}
-              </div>
-
-              <div className="relative">
-                <button
-                  type="button"
-                  onClick={() =>
-                    setActiveIconPickerId(
-                      activeIconPickerId === shortcut.id ? null : shortcut.id,
-                    )
-                  }
+          <DragDropProvider
+            onDragEnd={(event) => {
+              if (event.canceled) return;
+              setShortcuts((items) => move(items, event));
+            }}
+          >
+            {shortcuts.map((shortcut, index) => {
+              const Icon = shortcut.icon
+                ? shortcutIcons[shortcut.icon]
+                : null;
+              const isImage = shortcut.icon?.startsWith("data:image/") ?? false;
+              return (
+                <SortableShortcut
+                  key={shortcut.id}
+                  id={shortcut.id}
+                  index={index}
                 >
-                  <FiImage />
-                </button>
+                  {/* Drag Handle */}
+                  <div className="flex h-9 w-7 shrink-0 cursor-grab items-center justify-center text-white/30 active:cursor-grabbing">
+                    <FiMove size={15} />
+                  </div>
 
-                {activeIconPickerId === shortcut.id && (
-                  <IconPicker
-                    selectedIcon={
-                      typeof shortcut.icon === "string" ? shortcut.icon : ""
+                  {/* Shortcut Icon */}
+                  <button
+                    type="button"
+                    onClick={(event) => {
+                      setReferenceElement(event.currentTarget)
+                      setActiveIconPickerId(
+                        activeIconPickerId === shortcut.id
+                          ? null
+                          : shortcut.id
+                      )
+                    }} className="flex h-10 w-10 shrink-0 items-center justify-center overflow-hidden rounded-xl border border-white/20 bg-white/5 figma-glass-static">
+                    {isImage ? (
+                      <img
+                        src={shortcut.icon!}
+                        alt={shortcut.name}
+                        className="h-full w-full object-cover"
+                      />
+                    ) : Icon ? (
+                      <Icon size={22} className="text-white" />
+                    ) : shortcut.icon ? (
+                      <span className="text-lg">{shortcut.icon}</span>
+                    ) : (
+                      <span className="text-white/70">
+                        {shortcut.name.charAt(0).toUpperCase() || "?"}
+                      </span>
+                    )}
+                  </button>
+
+                  {activeIconPickerId === shortcut.id && (
+                    <IconPicker
+                      selectedIcon={shortcut.icon ?? ""}
+                      onClose={() => setActiveIconPickerId(null)}
+                      onSelect={(icon) => handleIconSelect(shortcut.id, icon)}
+                      referenceElement={referenceElement}
+                    />
+                  )}
+
+                  {/* Shortcut Name */}
+                  <input
+                    type="text"
+                    value={shortcut.name}
+                    onChange={(event) =>
+                      handleShortcutChange(shortcut.id, "name", event.target.value)
                     }
-                    onClose={() => setActiveIconPickerId(null)}
-                    onSelect={(icon) => handleIconSelect(shortcut.id, icon)}
+                    placeholder="Shortcut Name"
+                    className="min-w-0 flex-1 rounded-xl border border-white/10 bg-black/40 px-3 py-3 text-[11px] text-white outline-none placeholder:text-white/30 focus:border-white/30"
                   />
-                )}
-              </div>
 
-              {/* Shortcut Name */}
-              <input
-                type="text"
-                value={shortcut.name}
-                onChange={(event) =>
-                  handleShortcutChange(shortcut.id, "name", event.target.value)
-                }
-                placeholder="Shortcut Name"
-                className="min-w-0 flex-1 rounded-xl border border-white/10 bg-black/40 px-3 py-3 text-[11px] text-white outline-none placeholder:text-white/30 focus:border-white/30"
-              />
+                  {/* Shortcut URL */}
+                  <input
+                    type="text"
+                    value={shortcut.url}
+                    onChange={(event) =>
+                      handleShortcutChange(shortcut.id, "url", event.target.value)
+                    }
+                    placeholder="Website URL"
+                    className="min-w-0 flex-[1.1] rounded-xl border border-white/10 bg-black/40 px-3 py-3 text-[11px] text-white outline-none placeholder:text-white/30 focus:border-white/30"
+                  />
 
-              {/* Shortcut URL */}
-              <input
-                type="text"
-                value={shortcut.url}
-                onChange={(event) =>
-                  handleShortcutChange(shortcut.id, "url", event.target.value)
-                }
-                placeholder="Website URL"
-                className="min-w-0 flex-[1.1] rounded-xl border border-white/10 bg-black/40 px-3 py-3 text-[11px] text-white outline-none placeholder:text-white/30 focus:border-white/30"
-              />
+                  {/* Upload Image Button */}
+                  <button
+                    type="button"
+                    onClick={() => fileInputRefs.current[shortcut.id]?.click()}
+                    className="flex shrink-0 items-center gap-2 rounded-xl px-3 py-3 text-[11px] font-semibold text-white/60 transition hover:bg-white/15 figma-glass-static"
+                  >
+                    <FiImage size={13} />
+                    Upload Image
+                  </button>
 
-              {/* Upload Image Button */}
-              <button
-                type="button"
-                onClick={() => fileInputRefs.current[shortcut.id]?.click()}
-                className="flex shrink-0 items-center gap-2 rounded-xl px-3 py-3 text-[11px] font-semibold text-white/60 transition hover:bg-white/15 figma-glass-static"
-              >
-                <FiImage size={13} />
-                Upload Image
-              </button>
+                  {/* Hidden Image Input */}
+                  <input
+                    ref={(element) => {
+                      fileInputRefs.current[shortcut.id] = element;
+                    }}
+                    type="file"
+                    accept="image/*"
+                    hidden
+                    onChange={(event) => handleIconUpload(event, shortcut.id)}
+                  />
 
-              {/* Hidden Image Input */}
-              <input
-                ref={(element) => {
-                  fileInputRefs.current[shortcut.id] = element;
-                }}
-                type="file"
-                accept="image/*"
-                hidden
-                onChange={(event) => handleIconUpload(event, shortcut.id)}
-              />
+                  {/* Delete Button */}
+                  <button
+                    type="button"
+                    onClick={() => handleDeleteShortcut(shortcut.id)}
+                    className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl border border-white/10 text-white/40 transition hover:border-red-400/30 hover:bg-red-400/10 hover:text-red-400"
+                  >
+                    <FiTrash2 size={14} />
+                  </button>
 
-              {/* Delete Button */}
-              <button
-                type="button"
-                onClick={() => handleDeleteShortcut(shortcut.id)}
-                className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl border border-white/10 text-white/40 transition hover:border-red-400/30 hover:bg-red-400/10 hover:text-red-400"
-              >
-                <FiTrash2 size={14} />
-              </button>
-            </div>
-          ))}
+                </SortableShortcut>
+              )
+            })}
 
-          {/* Empty State */}
-          {shortcuts.length === 0 && (
-            <p className="rounded-xl bg-black/20 p-5 text-center text-xs text-white/40">
-              No shortcuts available. Add a new shortcut to get started.
-            </p>
-          )}
+            {/* Empty State */}
+            {shortcuts.length === 0 && (
+              <p className="rounded-xl bg-black/20 p-5 text-center text-xs text-white/40">
+                No shortcuts available. Add a new shortcut to get started.
+              </p>
+            )}
+          </DragDropProvider>
         </div>
       </div>
     </div>
@@ -312,3 +307,7 @@ const TaskbarShortcuts = ({
 };
 
 export default TaskbarShortcuts;
+
+
+
+
