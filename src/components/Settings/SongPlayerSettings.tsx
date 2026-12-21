@@ -2,29 +2,20 @@
 
 import React, { useRef, useState } from "react";
 import { FiVideo, FiFolder, FiTrash2 } from "react-icons/fi";
+import { DEFAULT_STATIONS, Station } from "./settings.types";
 
-type Station = {
-  id: number;
-  name: string;
-  url: string;
-};
+type SongPlayerSettingsProps = {
+  stations: Station[];
+  setStations: React.Dispatch<React.SetStateAction<Station[]>>;
+  autoPlay: boolean;
+  setAutoPlay: React.Dispatch<React.SetStateAction<boolean>>;
+  videoUrl: string;
+  setVideoUrl: React.Dispatch<React.SetStateAction<string>>;
+  selectedVideo: File | null;
+  setSelectedVideo: React.Dispatch<React.SetStateAction<File | null>>;
+}
 
-const DEFAULT_STATIONS: Station[] = [
-  {
-    id: 1,
-    name: "Lofi Study Lounge 24/7",
-    url: "https://stream.zeno.fm/f3wvb bqmdg80v",
-  },
-];
-
-const SongPlayerSettings = () => {
-  // Video / GIF States
-  const [videoUrl, setVideoUrl] = useState("");
-  const [selectedVideo, setSelectedVideo] = useState<File | null>(null);
-
-  const [autoPlay, setAutoPlay] = useState(false);
-  // Stations State
-  const [stations, setStations] = useState<Station[]>(DEFAULT_STATIONS);
+const SongPlayerSettings = ({ stations, setStations, autoPlay, setAutoPlay, videoUrl, setVideoUrl, setSelectedVideo, selectedVideo}: SongPlayerSettingsProps) => {
 
   // File Input Ref
   const videoInputRef = useRef<HTMLInputElement>(null);
@@ -244,14 +235,12 @@ const SongPlayerSettings = () => {
           <button
             type="button"
             onClick={() => setAutoPlay((prev) => !prev)}
-            className={`relative h-6 w-11 rounded-full transition-colors ${
-              autoPlay ? "bg-indigo-400/40" : "bg-white/15"
-            }`}
+            className={`relative h-6 w-11 rounded-full transition-colors ${autoPlay ? "bg-indigo-400/40" : "bg-white/15"
+              }`}
           >
             <span
-              className={`absolute top-1 h-4 w-4 rounded-full bg-white transition-all ${
-                autoPlay ? "left-6" : "left-1"
-              }`}
+              className={`absolute top-1 h-4 w-4 rounded-full bg-white transition-all ${autoPlay ? "left-6" : "left-1"
+                }`}
             />
           </button>
         </div>

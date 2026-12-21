@@ -4,7 +4,7 @@ import { IoMdClose } from "react-icons/io";
 import { FiSettings } from "react-icons/fi";
 
 import { SettingsTab, Wallpaper } from "./settings.types";
-import type { WidgetVisibilityState } from "./settings.types";
+import type { Station, WidgetVisibilityState } from "./settings.types";
 
 import SettingsSidebar from "./SettingsSidebar";
 import AppearanceSettings from "./Appearance/AppearanceSettings";
@@ -13,7 +13,7 @@ import SongPlayerSettings from "./SongPlayerSettings";
 import TaskbarShortcuts from "./TaskbarShortcuts";
 import ImportantTabsSettings from "./ImportantTabsSettings";
 import WidgetVisibility from "./WidgetVisibility";
-import {TabBundle} from "@/src/components/Settings/settings.types"
+import { TabBundle } from "@/src/components/Settings/settings.types"
 import type { Shortcut } from "@/src/components/Settings/settings.types";
 
 
@@ -36,6 +36,14 @@ type SettingsModalProps = {
   importantTabs: TabBundle[];
   shortcuts: Shortcut[];
   setShortcuts: React.Dispatch<React.SetStateAction<Shortcut[]>>;
+  stations: Station[];
+  setStations: React.Dispatch<React.SetStateAction<Station[]>>;
+  autoPlay: boolean;
+  setAutoPlay: React.Dispatch<React.SetStateAction<boolean>>;
+  videoUrl: string;
+  setVideoUrl: React.Dispatch<React.SetStateAction<string>>;
+  selectedVideo: File | null;
+  setSelectedVideo: React.Dispatch<React.SetStateAction<File | null>>;
 };
 
 const SettingsModal = ({
@@ -56,7 +64,15 @@ const SettingsModal = ({
   importantTabs,
   setImportantTabs,
   shortcuts,
-  setShortcuts
+  setShortcuts,
+  stations,
+  setStations,
+  autoPlay,
+  setAutoPlay,
+  videoUrl,
+  setVideoUrl,
+  selectedVideo,
+  setSelectedVideo
 }: SettingsModalProps) => {
   const [activeTab, setActiveTab] =
     useState<SettingsTab>("appearance");
@@ -133,14 +149,23 @@ const SettingsModal = ({
 
             {/* Song Player */}
             {activeTab === "songPlayer" && (
-              <SongPlayerSettings />
+              <SongPlayerSettings
+                stations={stations}
+                setStations={setStations}
+                autoPlay={autoPlay}
+                setAutoPlay={setAutoPlay}
+                videoUrl={videoUrl}
+                setVideoUrl={setVideoUrl}
+                selectedVideo={selectedVideo}
+                setSelectedVideo={setSelectedVideo}
+              />
             )}
 
             {/* Shortcuts */}
             {activeTab === "shortcuts" && (
               <TaskbarShortcuts
-              shortcuts={shortcuts}
-              setShortcuts={setShortcuts}
+                shortcuts={shortcuts}
+                setShortcuts={setShortcuts}
               />
             )}
 

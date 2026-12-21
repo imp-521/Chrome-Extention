@@ -7,7 +7,7 @@ import Todo from "../Todo/Todo";
 import StreakGrid from "../StreakGrid/StreakGrid";
 import ImportantTabs from "../ImportantTabs/ImportantTabs";
 import TimeBoxing from "../TimeBoxing/TimeBoxing";
-import type { WidgetVisibilityState } from "@/src/components/Settings/settings.types";
+import type { Station, WidgetVisibilityState } from "@/src/components/Settings/settings.types";
 import { TabBundle } from "@/src/components/Settings/settings.types";
 
 type WidgetId = keyof WidgetVisibilityState;
@@ -32,6 +32,10 @@ type DashboardGridProps = {
   widgetVisibility: WidgetVisibilityState;
   setImportantTabs: React.Dispatch<React.SetStateAction<TabBundle[]>>;
   importantTabs: TabBundle[];
+  stations: Station[];
+  autoPlay: boolean;
+  videoUrl: string;
+  selectedVideo: File | null;
 };
 
 const laptopWidgets: Widget[] = [
@@ -317,6 +321,10 @@ const DashboardGrid = ({
   widgetVisibility,
   importantTabs,
   setImportantTabs,
+  stations,
+  autoPlay,
+  videoUrl,
+  selectedVideo
 }: DashboardGridProps) => {
   // in this state we are saving amount of rows and cols and also what device we are using
   const [grid, setGrid] = useState(() => {
@@ -497,6 +505,13 @@ const DashboardGrid = ({
               ) : widget.id === "important-tabs" ? (
                 <ImportantTabs
                   importantTabs={importantTabs}
+                />
+              ) : widget.id === "song" ? (
+                <SongPlayer
+                  stations={stations}
+                  autoPlay={autoPlay}
+                  videoUrl={videoUrl}
+                  selectedVideo={selectedVideo}
                 />
               ) : (
                 <Component />

@@ -111,3 +111,42 @@ export const DEFAULT_SHORTCUTS: Shortcut[] = [
     icon: "deepseek",
   },
 ];
+
+export type Station = {
+  id: number;
+  name: string;
+  url: string;
+  provider: string;
+  gradient: string;
+};
+
+export const DEFAULT_STATIONS: Station[] = [
+  {
+    id: 1,
+    name: "Lofi Study Lounge 24/7",
+    url: "https://stream.zeno.fm/f3wvbbqmdg8uv",
+    provider: "Zeno Live Stream",
+    gradient: "from-blue-900/60 via-cyan-950/50 to-slate-900/70",
+  },
+  {
+    id: 2,
+    name: "Lofi Hip Hop Radio 24/7",
+    url: "https://lofi.stream.laut.fm/lofi",
+    provider: "Laut FM Stream",
+    gradient: "from-purple-900/60 via-indigo-900/50 to-slate-900/70",
+  },
+  {
+    id: 3,
+    name: "Chillhop Radio & Lofi Beats",
+    url: "https://streams.fluxfm.de/chillhop/mp3-320/stream.fluxfm.de/",
+    provider: "Flux FM Stream",
+    gradient: "from-amber-900/60 via-orange-950/50 to-slate-950/70",
+  },
+  {
+    id: 4,
+    name: "Cozy Ambient Rain Lofi",
+    url: "https://stream.zeno.fm/0r0xa792kwzuv",
+    provider: "Zeno Live Stream",
+    gradient: "from-emerald-950/60 via-slate-900/60 to-purple-950/70",
+  },
+];

@@ -2,8 +2,8 @@ import React from "react";
 import { IoIosClose } from "react-icons/io";
 import SettingsButton from "../SettingsButton/SettingsButton";
 import DashboardGrid from "../DashboardGrid/DashboardGrid";
-import type { WidgetVisibilityState } from "@/src/components/Settings/settings.types";
-import {TabBundle} from "@/src/components/Settings/settings.types"
+import type { Station, WidgetVisibilityState } from "@/src/components/Settings/settings.types";
+import { TabBundle } from "@/src/components/Settings/settings.types"
 
 type dashboardProps = {
   onClose: () => void;
@@ -12,6 +12,10 @@ type dashboardProps = {
   widgetVisibility: WidgetVisibilityState;
   setImportantTabs: React.Dispatch<React.SetStateAction<TabBundle[]>>;
   importantTabs: TabBundle[];
+  stations: Station[];
+  autoPlay: boolean;
+  videoUrl: string;
+  selectedVideo: File | null;
 };
 
 const Dashboard = ({
@@ -20,7 +24,11 @@ const Dashboard = ({
   activeTheme,
   widgetVisibility,
   importantTabs,
-  setImportantTabs
+  setImportantTabs,
+  stations,
+  autoPlay,
+  videoUrl,
+  selectedVideo
 }: dashboardProps) => {
   return (
     <div className="w-full h-full relative">
@@ -36,6 +44,10 @@ const Dashboard = ({
         widgetVisibility={widgetVisibility}
         importantTabs={importantTabs}
         setImportantTabs={setImportantTabs}
+        stations={stations}
+        autoPlay={autoPlay}
+        videoUrl={videoUrl}
+        selectedVideo={selectedVideo}
       />
     </div>
   );

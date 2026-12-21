@@ -2,13 +2,14 @@
 
 import { MdDragIndicator } from "react-icons/md";
 import { RiArrowRightSLine } from "react-icons/ri";
-import {TabBundle} from "@/src/components/Settings/settings.types"
+import { TabBundle } from "@/src/components/Settings/settings.types"
+import { brandIcons } from "../IconPicker/iconRegistry";
 
 type ImportantTabsProps = {
   importantTabs: TabBundle[];
 }
 
-const ImportantTabs = ({importantTabs} : ImportantTabsProps) => {
+const ImportantTabs = ({ importantTabs }: ImportantTabsProps) => {
   const openTab = (tab: TabBundle) => {
     const links = Array.isArray(tab.links) ? tab.links : [];
 
@@ -36,6 +37,7 @@ const ImportantTabs = ({importantTabs} : ImportantTabsProps) => {
         {/* Single Tab */}
         {importantTabs.map((tab) => {
           const hasLinks = Array.isArray(tab.links) && tab.links.length > 0;
+          const Icon = brandIcons[tab.icon];
           return (
             <div
               key={tab.id}
@@ -44,7 +46,11 @@ const ImportantTabs = ({importantTabs} : ImportantTabsProps) => {
               {/* Tab Info */}
               <div className="flex items-center gap-2.5 min-w-0">
                 <span className="text-white/80 text-base shrink-0">
-                  {tab.icon}
+                  {Icon ? (
+                    <Icon size={20} />
+                  ) : (
+                    <span>{tab.icon}</span>
+                  )}
                 </span>
 
                 <span className="font-gilroy-medium text-xs sm:text-sm text-white/90 truncate">
@@ -66,9 +72,8 @@ const ImportantTabs = ({importantTabs} : ImportantTabsProps) => {
                     ? `Open ${tab.links.length} links`
                     : "No links added yet"
                 }
-                className={`manga-no-press settings-icon tab-open-btn h-6 w-6 rounded-full bg-white/10 active:scale-95 transition-all flex items-center justify-center text-white/80 group-hover:border border-white/20 shrink-0 cursor-pointer ${
-                  !hasLinks ? "opacity-40 cursor-not-allowed" : ""
-                }`}
+                className={`manga-no-press settings-icon tab-open-btn h-6 w-6 rounded-full bg-white/10 active:scale-95 transition-all flex items-center justify-center text-white/80 group-hover:border border-white/20 shrink-0 cursor-pointer ${!hasLinks ? "opacity-40 cursor-not-allowed" : ""
+                  }`}
               >
                 <RiArrowRightSLine className="text-base" />
               </button>

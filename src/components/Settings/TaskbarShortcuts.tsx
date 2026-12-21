@@ -1,15 +1,13 @@
 "use client";
 
-import type { IconType } from "react-icons";
 import React, { useRef, useState } from "react";
 import { FiMove, FiPlus, FiImage, FiTrash2 } from "react-icons/fi";
+import { brandIcons } from "../IconPicker/iconRegistry";
 import {
   DEFAULT_SHORTCUTS,
   type Shortcut,
 } from "@/src/components/Settings/settings.types";
 import IconPicker from "../IconPicker/IconPicker";
-import { AiOutlineOpenAI } from "react-icons/ai";
-import { SiClaude, SiDeepseek, SiGithubcopilot, SiGooglegemini, SiPerplexity } from "react-icons/si";
 import { DragDropProvider } from "@dnd-kit/react";
 import { useSortable } from "@dnd-kit/react/sortable";
 import { move } from "@dnd-kit/helpers";
@@ -42,15 +40,6 @@ const SortableShortcut = ({
 type TaskbarShortcutsProps = {
   shortcuts: Shortcut[];
   setShortcuts: React.Dispatch<React.SetStateAction<Shortcut[]>>;
-};
-
-const shortcutIcons: Record<string, IconType> = {
-  chatgpt: AiOutlineOpenAI,
-  gemini: SiGooglegemini,
-  claude: SiClaude,
-  copilot: SiGithubcopilot,
-  perplexity: SiPerplexity,
-  deepseek: SiDeepseek,
 };
 
 const TaskbarShortcuts = ({
@@ -186,7 +175,7 @@ const TaskbarShortcuts = ({
           >
             {shortcuts.map((shortcut, index) => {
               const Icon = shortcut.icon
-                ? shortcutIcons[shortcut.icon]
+                ? brandIcons[shortcut.icon]
                 : null;
               const isImage = shortcut.icon?.startsWith("data:image/") ?? false;
               return (

@@ -10,6 +10,8 @@ import { UI_THEMES } from "@/src/Themes";
 import { BarLoader } from "react-spinners";
 import {
   DEFAULT_BUNDLES,
+  DEFAULT_STATIONS,
+  Station,
   type TabBundle,
   type WidgetVisibilityState,
 } from "@/src/components/Settings/settings.types";
@@ -59,7 +61,31 @@ const page = () => {
   const [isWidgetVisibilityLoaded, setIsWidgetVisibilityLoaded] =
     useState(false);
   const [shortcuts, setShortcuts] = useState<Shortcut[]>(DEFAULT_SHORTCUTS);
+  const [shortcutsLoaded, setShortcutsLoaded] = useState(false);
+  const [stations, setStations] = useState<Station[]>(DEFAULT_STATIONS);
+  const [autoPlay, setAutoPlay] = useState(false);
+  const [videoUrl, setVideoUrl] = useState("");
+  const [selectedVideo, setSelectedVideo] = useState<File | null>(null);
 
+  useEffect(() => {
+    const loadShortcuts = async () => {
+      const savedShortcuts = await storageGet("shortcuts");
+
+      if (Array.isArray(savedShortcuts)) {
+        setShortcuts(savedShortcuts as Shortcut[]);
+      }
+
+      setShortcutsLoaded(true);
+    };
+
+    loadShortcuts();
+  }, []);
+
+  useEffect(() => {
+    if (!shortcutsLoaded) return;
+
+    storageSet("shortcuts", shortcuts);
+  }, [shortcuts, shortcutsLoaded]);
 
 
 
@@ -224,10 +250,14 @@ const page = () => {
             widgetVisibility={widgetVisibility}
             importantTabs={importantTabs}
             setImportantTabs={setImportantTabs}
+            stations={stations}
+            autoPlay={autoPlay}
+            videoUrl={videoUrl}
+            selectedVideo={selectedVideo}
           />
         ) : (
           <>
-            <Shortcuts shortcuts={shortcuts}/>
+            <Shortcuts shortcuts={shortcuts} />
             <StartButton onStart={() => setShowDashboard(true)} />
             <SettingsButton onClick={() => setShowSettings(true)} />
           </>
@@ -253,6 +283,14 @@ const page = () => {
             setImportantTabs={setImportantTabs}
             shortcuts={shortcuts}
             setShortcuts={setShortcuts}
+            stations={stations}
+            setStations={setStations}
+            autoPlay={autoPlay}
+            setAutoPlay={setAutoPlay}
+            videoUrl={videoUrl}
+            setVideoUrl={setVideoUrl}
+            selectedVideo={selectedVideo}
+            setSelectedVideo={setSelectedVideo}
           />
         )}
       </div>
