@@ -149,4 +149,11 @@ export const DEFAULT_STATIONS: Station[] = [
     provider: "Zeno Live Stream",
     gradient: "from-emerald-950/60 via-slate-900/60 to-purple-950/70",
   },
+  {
+    id: 5,
+    name: "New Lofi Station",
+    url: "https://stream.zeno.fm/7c8bh802kwzuv",
+    provider: "Zeno Live Stream",
+    gradient: "from-pink-900/60 via-purple-950/50 to-slate-900/70",
+  },
 ];

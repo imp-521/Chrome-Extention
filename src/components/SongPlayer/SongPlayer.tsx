@@ -8,6 +8,7 @@ import {
   RiSkipForwardFill,
 } from "react-icons/ri";
 import { Station } from "../Settings/settings.types";
+import { FiLoader } from "react-icons/fi";
 
 type SongPlayerProps = {
   stations: Station[];
@@ -204,12 +205,14 @@ const SongPlayer = ({ stations, autoPlay, videoUrl, selectedVideo }: SongPlayerP
             >
               <RiSkipBackFill className="text-sm" />
             </button>
-
             <button
               onClick={togglePlay}
+              disabled={isBuffering}
               className="figma-glass-static w-10 h-10 rounded-full text-white flex items-center justify-center"
             >
-              {isPlaying ? (
+              {isBuffering ? (
+                <FiLoader className="text-xl animate-spin" />
+              ) : isPlaying ? (
                 <RiPauseFill className="text-xl" />
               ) : (
                 <RiPlayFill className="text-xl" />

@@ -58,6 +58,7 @@ const page = () => {
   const [importantTabs, setImportantTabs] =
     useState<TabBundle[]>(DEFAULT_BUNDLES);
   const [isImportantTabsLoaded, setIsImportantTabsLoaded] = useState(false);
+  const [songSettingsLoaded, setSongSettingsLoaded] = useState(false);
   const [isWidgetVisibilityLoaded, setIsWidgetVisibilityLoaded] =
     useState(false);
   const [shortcuts, setShortcuts] = useState<Shortcut[]>(DEFAULT_SHORTCUTS);
@@ -66,6 +67,38 @@ const page = () => {
   const [autoPlay, setAutoPlay] = useState(false);
   const [videoUrl, setVideoUrl] = useState("");
   const [selectedVideo, setSelectedVideo] = useState<File | null>(null);
+
+  useEffect(() => {
+    const loadSongSettings = async () => {
+      const savedStations = await storageGet("stations");
+      const savedAutoPlay = await storageGet("autoPlay");
+      const savedVideoUrl = await storageGet("videoUrl");
+
+      if (Array.isArray(savedStations)) {
+        setStations(savedStations as Station[]);
+      }
+
+      if (typeof savedAutoPlay === "boolean") {
+        setAutoPlay(savedAutoPlay);
+      }
+
+      if (typeof savedVideoUrl === "string") {
+        setVideoUrl(savedVideoUrl);
+      }
+
+      setSongSettingsLoaded(true);
+    };
+
+    loadSongSettings();
+  }, []);
+
+  useEffect(() => {
+    if (!songSettingsLoaded) return;
+
+    storageSet("stations", stations);
+    storageSet("autoPlay", autoPlay);
+    storageSet("videoUrl", videoUrl);
+  }, [stations, autoPlay, videoUrl, songSettingsLoaded]);
 
   useEffect(() => {
     const loadShortcuts = async () => {
