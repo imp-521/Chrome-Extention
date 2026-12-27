@@ -1,9 +1,10 @@
 
 "use client";
 
-import React, { useRef, useState } from "react";
+import React, { useEffect, useRef, useState } from "react";
 import { FaMusic } from "react-icons/fa";
 import { FiCheck, FiVolume2 } from "react-icons/fi";
+import { DEFAULT_POMODORO_SETTINGS, PomodoroSettings } from "../settings.types";
 
 const MAX_AUDIO_DURATION = 10; // seconds
 const MAX_FILE_SIZE = 1 * 1024 * 1024; // 1 MB
@@ -21,15 +22,16 @@ const DEFAULT_TONES: Record<ToneType, string> = {
 
 type ToneType = "focus" | "rest";
 
-const FocusSettings = () => {
-  const [audioEnabled, setAudioEnabled] = useState(false);
+type FocusSettingsProps = {
+  audioEnabled: boolean
+  selectedTones: Record<ToneType, File | null>;
+  setAudioEnabled: React.Dispatch<React.SetStateAction<boolean>>;
+  setSelectedTones: React.Dispatch<React.SetStateAction<Record<ToneType, File | null>>>
+  pomodoroSettings: PomodoroSettings
+  setPomodoroSettings: React.Dispatch<React.SetStateAction<PomodoroSettings>>;
+}
 
-  const [selectedTones, setSelectedTones] = useState<
-    Record<ToneType, File | null>
-  >({
-    focus: null,
-    rest: null,
-  });
+const FocusSettings = ({ audioEnabled, selectedTones, setAudioEnabled, setSelectedTones, pomodoroSettings, setPomodoroSettings }: FocusSettingsProps) => {
 
   const [audioErrors, setAudioErrors] = useState<
     Record<ToneType, string | null>
@@ -190,7 +192,7 @@ const FocusSettings = () => {
   };
 
   // Stop Audio When Component Unmounts
-  React.useEffect(() => {
+  useEffect(() => {
     return () => {
       audioRef.current?.pause();
 
@@ -200,6 +202,32 @@ const FocusSettings = () => {
     };
   }, []);
 
+ const handleDurationChange = (
+  key: "focusDuration" | "shortBreakDuration" | "longBreakDuration",
+  amount: number
+) => {
+  const minDuration = key === "shortBreakDuration" ? 1 : 5;
+  const maxDuration = key === "shortBreakDuration" ? 30 : 120;
+
+  setPomodoroSettings((prev) => ({
+    ...prev,
+    [key]: Math.min(
+      maxDuration,
+      Math.max(minDuration, prev[key] + amount)
+    ),
+  }));
+};
+
+  const handleIntervalChange = (amount: number) => {
+    setPomodoroSettings((prev) => ({
+      ...prev,
+      longBreakInterval: Math.max(1, prev.longBreakInterval + amount),
+    }));
+  };
+
+  const handleResetPomodoro = () => {
+    setPomodoroSettings(DEFAULT_POMODORO_SETTINGS);
+  };
   return (
     <div className="w-full flex flex-col gap-5">
 
@@ -216,6 +244,216 @@ const FocusSettings = () => {
             pomodoro sessions.
           </p>
         </div>
+
+        <div className="my-5 border-t border-white/10" />
+
+        {/* Pomodoro Timer Settings */}
+        <div>
+          <div className="flex items-center justify-between mb-5">
+            <div className="space-y-1">
+              <h4 className="text-xs font-semibold text-white/70">
+                Pomodoro Timer Settings
+              </h4>
+
+              <p className="text-xs text-white/45">
+                Customize your focus and break sessions.
+              </p>
+            </div>
+
+            <button
+              type="button"
+              onClick={handleResetPomodoro}
+              className="rounded-full border border-white/20 px-3 py-1.5 text-[11px] text-white/60 transition hover:bg-white/10 hover:text-white"
+            >
+              Reset
+            </button>
+          </div>
+
+          {/* Session Lengths */}
+          <div className="space-y-3">
+
+            <div className="flex items-center justify-between">
+              <h5 className="text-xs font-semibold text-white/70">
+                Session Lengths
+              </h5>
+
+              <span className="text-[10px] text-white/35">
+                Minutes
+              </span>
+            </div>
+
+            <div className="grid grid-cols-3 gap-3">
+
+              {([
+                { key: "focusDuration", label: "Focus" },
+                { key: "shortBreakDuration", label: "Short Break" },
+                { key: "longBreakDuration", label: "Long Break" },
+              ] as const).map(({ key, label }) => {
+                const step = key === "shortBreakDuration" ? 1 : 5;
+                return (
+
+                  <div
+                    key={key}
+                    className="rounded-xl border border-white/10 bg-white/5 p-2"
+                  >
+                    <p className="mb-3 text-center text-[11px] text-white/60">
+                      {label}
+                    </p>
+
+                    <div className="flex items-center justify-between gap-2">
+
+                      <button
+                        onClick={() => handleDurationChange(key, -step)}
+                        type="button"
+                        className="flex h-7 w-7 items-center justify-center rounded-lg bg-white/10 text-white/70 transition hover:bg-white/20"
+                      >
+                        −
+                      </button>
+
+                      <span className="text-base font-semibold tabular-nums text-white">
+                        {pomodoroSettings[key]}
+                      </span>
+
+                      <button
+                        onClick={() => handleDurationChange(key, +step)}
+                        type="button"
+                        className="flex h-7 w-7 items-center justify-center rounded-lg bg-white/10 text-white/70 transition hover:bg-white/20"
+                      >
+                        +
+                      </button>
+
+                    </div>
+                  </div>
+                )
+              })}</div>
+          </div>
+
+          <div className="my-5 border-t border-white/10" />
+
+          {/* Cycle Settings */}
+          <div className="flex items-center justify-between gap-3">
+
+            <div className="space-y-1">
+              <h5 className="text-xs font-semibold text-white/70">
+                Cycle
+              </h5>
+
+              <p className="max-w-[230px] text-[11px] leading-5 text-white/45">
+                Focus sessions before a long break
+              </p>
+            </div>
+
+            <div className="flex items-center gap-4 rounded-xl bg-white/5 px-3 py-2">
+
+              <button
+                type="button"
+                onClick={() => handleIntervalChange(-1)}
+                className="text-white/70 transition hover:text-white"
+              >
+                −
+              </button>
+
+              <span className="min-w-4 text-center text-sm font-semibold text-white tabular-nums">
+                {pomodoroSettings.longBreakInterval}
+              </span>
+
+              <button
+                type="button"
+                onClick={() => handleIntervalChange(1)}
+                className="text-white/70 transition hover:text-white"
+              >
+                +
+              </button>
+
+            </div>
+          </div>
+
+          <div className="my-5 border-t border-white/10" />
+
+          {/* Auto Start Settings */}
+          <div className="space-y-4">
+
+            {/* Auto Start Breaks */}
+            <div className="flex items-center justify-between">
+
+              <div className="space-y-1">
+                <h5 className="text-xs font-medium text-white/80">
+                  Auto-start breaks
+                </h5>
+
+                <p className="text-[10px] text-white/40">
+                  Start break sessions automatically
+                </p>
+              </div>
+
+              <button
+                type="button"
+                role="switch"
+                aria-checked={pomodoroSettings.autoStartBreaks}
+                onClick={() =>
+                  setPomodoroSettings((prev) => ({
+                    ...prev,
+                    autoStartBreaks: !prev.autoStartBreaks,
+                  }))
+                }
+                className={`relative h-6 w-11 rounded-full transition-colors ${pomodoroSettings.autoStartBreaks
+                  ? "bg-indigo-400/50"
+                  : "bg-white/15"
+                  }`}
+              >
+                <span
+                  className={`absolute top-1 h-4 w-4 rounded-full bg-white transition-all ${pomodoroSettings.autoStartBreaks
+                    ? "left-6"
+                    : "left-1"
+                    }`}
+                />
+              </button>
+
+            </div>
+
+            {/* Auto Start Focus */}
+            <div className="flex items-center justify-between">
+
+              <div className="space-y-1">
+                <h5 className="text-xs font-medium text-white/80">
+                  Auto-start focus
+                </h5>
+
+                <p className="text-[10px] text-white/40">
+                  Start focus sessions automatically
+                </p>
+              </div>
+
+              <button
+                type="button"
+                role="switch"
+                aria-checked={pomodoroSettings.autoStartFocus}
+                onClick={() =>
+                  setPomodoroSettings((prev) => ({
+                    ...prev,
+                    autoStartFocus: !prev.autoStartFocus,
+                  }))
+                }
+                className={`relative h-6 w-11 rounded-full transition-colors ${pomodoroSettings.autoStartFocus
+                  ? "bg-indigo-400/50"
+                  : "bg-white/15"
+                  }`}
+              >
+                <span
+                  className={`absolute top-1 h-4 w-4 rounded-full bg-white transition-all ${pomodoroSettings.autoStartFocus
+                    ? "left-6"
+                    : "left-1"
+                    }`}
+                />
+              </button>
+
+            </div>
+
+          </div>
+
+        </div>
+
+
 
         <div className="my-5 border-t border-white/10" />
 

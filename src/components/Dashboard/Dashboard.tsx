@@ -2,7 +2,7 @@ import React from "react";
 import { IoIosClose } from "react-icons/io";
 import SettingsButton from "../SettingsButton/SettingsButton";
 import DashboardGrid from "../DashboardGrid/DashboardGrid";
-import type { Station, WidgetVisibilityState } from "@/src/components/Settings/settings.types";
+import type { Station, ToneType, WidgetVisibilityState } from "@/src/components/Settings/settings.types";
 import { TabBundle } from "@/src/components/Settings/settings.types"
 
 type dashboardProps = {
@@ -16,6 +16,8 @@ type dashboardProps = {
   autoPlay: boolean;
   videoUrl: string;
   selectedVideo: File | null;
+  selectedTones: Record<ToneType, File | null>;
+  audioEnabled: boolean
 };
 
 const Dashboard = ({
@@ -28,7 +30,9 @@ const Dashboard = ({
   stations,
   autoPlay,
   videoUrl,
-  selectedVideo
+  selectedVideo,
+  selectedTones,
+  audioEnabled
 }: dashboardProps) => {
   return (
     <div className="w-full h-full relative">
@@ -48,6 +52,8 @@ const Dashboard = ({
         autoPlay={autoPlay}
         videoUrl={videoUrl}
         selectedVideo={selectedVideo}
+        audioEnabled={audioEnabled}
+        selectedTones={selectedTones}
       />
     </div>
   );

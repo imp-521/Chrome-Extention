@@ -74,7 +74,7 @@ const RemindersSettings = () => {
       <div className="flex flex-wrap items-center justify-between gap-3">
 
         <div className="space-y-1">
-          <h5 className="text-xs font-semibold text-white/80">
+          <h5 className="text-xs font-semibold text-white/70">
             Daily Target Hydration Goal
           </h5>
 
@@ -108,7 +108,7 @@ const RemindersSettings = () => {
       <div className="flex items-center justify-between">
 
         <div className="space-y-1">
-          <h5 className="text-xs font-semibold text-white/80">
+          <h5 className="text-xs font-semibold text-white/70">
             Reminder Sound Notifications
           </h5>
 

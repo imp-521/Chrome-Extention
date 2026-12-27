@@ -157,3 +157,28 @@ export const DEFAULT_STATIONS: Station[] = [
     gradient: "from-pink-900/60 via-purple-950/50 to-slate-900/70",
   },
 ];
+
+export type ToneType = "focus" | "rest";
+
+export type ToneSettings = {
+  audioEnabled: boolean;
+  selectedTones: Record<ToneType, File | null>;
+};
+
+export type PomodoroSettings = {
+  focusDuration: number;
+  shortBreakDuration: number;
+  longBreakDuration: number;
+  longBreakInterval: number;
+  autoStartBreaks: boolean;
+  autoStartFocus: boolean;
+};
+
+export const DEFAULT_POMODORO_SETTINGS: PomodoroSettings = {
+  focusDuration: 25,
+  shortBreakDuration: 5,
+  longBreakDuration: 15,
+  longBreakInterval: 4,
+  autoStartBreaks: false,
+  autoStartFocus: false,
+};

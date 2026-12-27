@@ -4,7 +4,7 @@ import { IoMdClose } from "react-icons/io";
 import { FiSettings } from "react-icons/fi";
 
 import { SettingsTab, Wallpaper } from "./settings.types";
-import type { Station, WidgetVisibilityState } from "./settings.types";
+import type { PomodoroSettings, Station, ToneType, WidgetVisibilityState } from "./settings.types";
 
 import SettingsSidebar from "./SettingsSidebar";
 import AppearanceSettings from "./Appearance/AppearanceSettings";
@@ -44,6 +44,12 @@ type SettingsModalProps = {
   setVideoUrl: React.Dispatch<React.SetStateAction<string>>;
   selectedVideo: File | null;
   setSelectedVideo: React.Dispatch<React.SetStateAction<File | null>>;
+  audioEnabled: boolean
+  selectedTones: Record<ToneType, File | null>;
+  setAudioEnabled: React.Dispatch<React.SetStateAction<boolean>>;
+  setSelectedTones: React.Dispatch<React.SetStateAction<Record<ToneType, File | null>>>
+  pomodoroSettings: PomodoroSettings
+  setPomodoroSettings: React.Dispatch<React.SetStateAction<PomodoroSettings>>;
 };
 
 const SettingsModal = ({
@@ -72,7 +78,13 @@ const SettingsModal = ({
   videoUrl,
   setVideoUrl,
   selectedVideo,
-  setSelectedVideo
+  setSelectedVideo,
+  audioEnabled,
+  selectedTones,
+  setAudioEnabled,
+  setSelectedTones,
+  pomodoroSettings,
+  setPomodoroSettings
 }: SettingsModalProps) => {
   const [activeTab, setActiveTab] =
     useState<SettingsTab>("appearance");
@@ -144,7 +156,14 @@ const SettingsModal = ({
 
             {/* Focus & Reminders */}
             {activeTab === "focusAndReminders" && (
-              <FocusAndReminders />
+              <FocusAndReminders
+                audioEnabled={audioEnabled}
+                setAudioEnabled={setAudioEnabled}
+                selectedTones={selectedTones}
+                setSelectedTones={setSelectedTones}
+                pomodoroSettings={pomodoroSettings}
+                setPomodoroSettings={setPomodoroSettings}
+              />
             )}
 
             {/* Song Player */}

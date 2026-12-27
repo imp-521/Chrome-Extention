@@ -10,8 +10,11 @@ import { UI_THEMES } from "@/src/Themes";
 import { BarLoader } from "react-spinners";
 import {
   DEFAULT_BUNDLES,
+  DEFAULT_POMODORO_SETTINGS,
   DEFAULT_STATIONS,
+  PomodoroSettings,
   Station,
+  ToneType,
   type TabBundle,
   type WidgetVisibilityState,
 } from "@/src/components/Settings/settings.types";
@@ -67,6 +70,15 @@ const page = () => {
   const [autoPlay, setAutoPlay] = useState(false);
   const [videoUrl, setVideoUrl] = useState("");
   const [selectedVideo, setSelectedVideo] = useState<File | null>(null);
+  const [audioEnabled, setAudioEnabled] = useState(false);
+  const [selectedTones, setSelectedTones] = useState<
+    Record<ToneType, File | null>
+  >({
+    focus: null,
+    rest: null,
+  });
+  const [pomodoroSettings, setPomodoroSettings] =
+  useState<PomodoroSettings>(DEFAULT_POMODORO_SETTINGS);
 
   useEffect(() => {
     const loadSongSettings = async () => {
@@ -287,6 +299,8 @@ const page = () => {
             autoPlay={autoPlay}
             videoUrl={videoUrl}
             selectedVideo={selectedVideo}
+            audioEnabled={audioEnabled}
+            selectedTones={selectedTones}
           />
         ) : (
           <>
@@ -324,6 +338,12 @@ const page = () => {
             setVideoUrl={setVideoUrl}
             selectedVideo={selectedVideo}
             setSelectedVideo={setSelectedVideo}
+            audioEnabled={audioEnabled}
+            setAudioEnabled={setAudioEnabled}
+            selectedTones={selectedTones}
+            setSelectedTones={setSelectedTones}
+            pomodoroSettings={pomodoroSettings}
+            setPomodoroSettings={setPomodoroSettings}
           />
         )}
       </div>

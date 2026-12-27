@@ -3,9 +3,15 @@ import React, { useEffect, useState } from "react";
 import { FaPlay, FaPause, FaRedoAlt } from "react-icons/fa";
 import { MdDragIndicator } from "react-icons/md";
 import { RiPauseFill, RiPlayFill, RiRestartLine } from "react-icons/ri";
+import { ToneType } from "../Settings/settings.types";
 
-const Pomodoro = () => {
-  const [seconds, setSeconds] = useState(24 * 60);
+type PomodoroProps = {
+  selectedTones: Record<ToneType, File | null>;
+  audioEnabled: boolean
+}
+
+const Pomodoro = ({ selectedTones, audioEnabled }: PomodoroProps) => {
+  const [seconds, setSeconds] = useState(25 * 60);
   const minutes = Math.floor(seconds / 60);
   const remainingSeconds = seconds % 60;
   const [status, setStatus] = useState<"idle" | "running" | "paused">("idle");
@@ -15,7 +21,7 @@ const Pomodoro = () => {
     setMode(changeMode);
     setStatus("idle");
 
-    const newDuration = changeMode === "focus" ? 24 * 60 : 5 * 60;
+    const newDuration = changeMode === "focus" ? 25 * 60 : 5 * 60;
     setSeconds(newDuration);
   };
 
@@ -36,6 +42,28 @@ const Pomodoro = () => {
     setSeconds(newDuration);
   };
 
+  const handlePlaySound = (type: ToneType) => {
+    if (!audioEnabled) return;
+
+    const file = selectedTones[type];
+
+    const audioUrl = file
+      ? URL.createObjectURL(file)
+      : "/sounds/notifications.mp3";
+
+    const audio = new Audio(audioUrl);
+
+    audio.play().catch((error) => {
+      console.error("Audio playback failed:", error);
+    });
+
+    if (file) {
+      audio.onended = () => {
+        URL.revokeObjectURL(audioUrl);
+      };
+    }
+  };
+
   useEffect(() => {
     if (status !== "running") return;
     const interval = setInterval(() => {
@@ -49,6 +77,9 @@ const Pomodoro = () => {
 
   useEffect(() => {
     if (seconds !== 0) return;
+
+    handlePlaySound(mode);
+
     const nextMode = mode === "focus" ? "rest" : "focus";
     const nextDuration = nextMode === "focus" ? 24 * 60 : 5 * 60;
 
@@ -71,11 +102,10 @@ const Pomodoro = () => {
             onClick={() => {
               handleChangeMode("focus");
             }}
-            className={`manga-no-press rounded-full px-3 py-1 text-xs font-medium ${
-              mode === "focus"
-                ? "bg-white/20 text-white shadow-sm"
-                : "text-white/60 hover:text-white"
-            }`}
+            className={`manga-no-press rounded-full px-3 py-1 text-xs font-medium ${mode === "focus"
+              ? "bg-white/20 text-white shadow-sm"
+              : "text-white/60 hover:text-white"
+              }`}
           >
             Focus
           </button>
@@ -83,11 +113,10 @@ const Pomodoro = () => {
             onClick={() => {
               handleChangeMode("rest");
             }}
-            className={`manga-no-press rounded-full px-3 py-1 text-xs font-medium ${
-              mode === "rest"
-                ? "bg-white/20 text-white shadow-sm"
-                : "text-white/60 hover:text-white"
-            }`}
+            className={`manga-no-press rounded-full px-3 py-1 text-xs font-medium ${mode === "rest"
+              ? "bg-white/20 text-white shadow-sm"
+              : "text-white/60 hover:text-white"
+              }`}
           >
             Rest
           </button>
