@@ -1,28 +1,31 @@
 "use client";
 import React, { useEffect, useState } from "react";
-import { FaPlay, FaPause, FaRedoAlt } from "react-icons/fa";
 import { MdDragIndicator } from "react-icons/md";
 import { RiPauseFill, RiPlayFill, RiRestartLine } from "react-icons/ri";
-import { ToneType } from "../Settings/settings.types";
+import { PomodoroSettings, ToneType } from "../Settings/settings.types";
 
 type PomodoroProps = {
   selectedTones: Record<ToneType, File | null>;
   audioEnabled: boolean
+  pomodoroSetting: PomodoroSettings
 }
 
-const Pomodoro = ({ selectedTones, audioEnabled }: PomodoroProps) => {
-  const [seconds, setSeconds] = useState(25 * 60);
+type PomodoroMode = "focus" | "shortBreak" | "longBreak";
+
+const Pomodoro = ({ selectedTones, audioEnabled, pomodoroSetting }: PomodoroProps) => {
+  const [seconds, setSeconds] = useState(
+    () => pomodoroSetting.focusDuration * 60
+  );
   const minutes = Math.floor(seconds / 60);
   const remainingSeconds = seconds % 60;
   const [status, setStatus] = useState<"idle" | "running" | "paused">("idle");
-  const [mode, setMode] = useState<"focus" | "rest">("focus");
+  const [mode, setMode] = useState<PomodoroMode>("focus");
+  const [completedFocusSessions, setCompletedFocusSessions] = useState(0);
 
-  const handleChangeMode = (changeMode: "focus" | "rest") => {
+  const handleChangeMode = (changeMode: PomodoroMode) => {
     setMode(changeMode);
     setStatus("idle");
-
-    const newDuration = changeMode === "focus" ? 25 * 60 : 5 * 60;
-    setSeconds(newDuration);
+    setSeconds(getDuration(changeMode));
   };
 
   const handleStart = () => {
@@ -36,10 +39,10 @@ const Pomodoro = ({ selectedTones, audioEnabled }: PomodoroProps) => {
   const handleResume = () => {
     setStatus("running");
   };
+
   const handleReset = () => {
     setStatus("idle");
-    const newDuration = mode === "focus" ? 24 * 60 : 5 * 60;
-    setSeconds(newDuration);
+    setSeconds(getDuration(mode));
   };
 
   const handlePlaySound = (type: ToneType) => {
@@ -76,17 +79,63 @@ const Pomodoro = ({ selectedTones, audioEnabled }: PomodoroProps) => {
   }, [status]);
 
   useEffect(() => {
-    if (seconds !== 0) return;
+    if (seconds !== 0 || status !== "running") return;
 
-    handlePlaySound(mode);
+    let shouldAutoStart = false;
 
-    const nextMode = mode === "focus" ? "rest" : "focus";
-    const nextDuration = nextMode === "focus" ? 24 * 60 : 5 * 60;
+    if (mode === "focus") {
+      handlePlaySound("focus");
 
-    setMode(nextMode);
-    setSeconds(nextDuration);
-    setStatus("idle");
-  }, [seconds, mode]);
+      const completedSessions = completedFocusSessions + 1;
+      setCompletedFocusSessions(completedSessions);
+
+      const isLongBreak =
+        completedSessions % pomodoroSetting.longBreakInterval === 0;
+
+      const nextMode: PomodoroMode = isLongBreak
+        ? "longBreak"
+        : "shortBreak";
+
+      setMode(nextMode);
+      setSeconds(getDuration(nextMode));
+
+      shouldAutoStart = pomodoroSetting.autoStartBreaks;
+    } else {
+      handlePlaySound("rest");
+
+      setMode("focus");
+      setSeconds(getDuration("focus"));
+
+      shouldAutoStart = pomodoroSetting.autoStartFocus;
+    }
+
+    setStatus(shouldAutoStart ? "running" : "idle");
+  }, [
+    seconds,
+    status,
+    mode,
+    completedFocusSessions,
+    pomodoroSetting,
+  ]);
+
+  const getDuration = (currentMode: PomodoroMode) => {
+    switch (currentMode) {
+      case "focus":
+        return pomodoroSetting.focusDuration * 60;
+
+      case "shortBreak":
+        return pomodoroSetting.shortBreakDuration * 60;
+
+      case "longBreak":
+        return pomodoroSetting.longBreakDuration * 60;
+    }
+  };
+
+  useEffect(() => {
+    if (status !== "idle") return;
+
+    setSeconds(getDuration(mode));
+  }, [pomodoroSetting, mode]);
 
   return (
     <div className="figma-glass-static relative flex h-full w-full flex-col justify-between overflow-hidden rounded-[26px] px-[20px] py-[13px] text-white select-none">
@@ -94,7 +143,11 @@ const Pomodoro = ({ selectedTones, audioEnabled }: PomodoroProps) => {
         <div className="flex items-center gap-2">
           <span className="text-white/70 text-xs tracking-wide cursor-grab flex items-center justify-center gap-1.5">
             <MdDragIndicator className="manga-icon text-lg text-white/70" />
-            {mode === "focus" ? "Focus" : "Rest"}
+            {mode === "focus"
+              ? "Focus"
+              : mode === "shortBreak"
+                ? "Short"
+                : "Long"}
           </span>
         </div>
         <div className="pomodoro-mode flex items-center gap-1 rounded-full p-1 backdrop-blur-md">
@@ -111,19 +164,30 @@ const Pomodoro = ({ selectedTones, audioEnabled }: PomodoroProps) => {
           </button>
           <button
             onClick={() => {
-              handleChangeMode("rest");
+              handleChangeMode("shortBreak");
             }}
-            className={`manga-no-press rounded-full px-3 py-1 text-xs font-medium ${mode === "rest"
+            className={`manga-no-press rounded-full px-3 py-1 text-xs font-medium ${mode === "shortBreak"
               ? "bg-white/20 text-white shadow-sm"
               : "text-white/60 hover:text-white"
               }`}
           >
-            Rest
+            Short
+          </button>
+          <button
+            onClick={() => {
+              handleChangeMode("longBreak");
+            }}
+            className={`manga-no-press rounded-full px-3 py-1 text-xs font-medium ${mode === "longBreak"
+              ? "bg-white/20 text-white shadow-sm"
+              : "text-white/60 hover:text-white"
+              }`}
+          >
+            Long
           </button>
         </div>
       </div>
 
-      <div className="manga-clock flex flex-1 items-center justify-center font-heathergreen text-[95px] leading-none tabular-nums pb-0">
+      <div className="manga-clock flex flex-1 items-center justify-center font-heathergreen text-[95px] leading-none tabular-nums">
         {String(minutes).padStart(2, "0")}:
         {String(remainingSeconds).padStart(2, "0")}
       </div>

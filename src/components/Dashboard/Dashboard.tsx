@@ -2,7 +2,7 @@ import React from "react";
 import { IoIosClose } from "react-icons/io";
 import SettingsButton from "../SettingsButton/SettingsButton";
 import DashboardGrid from "../DashboardGrid/DashboardGrid";
-import type { Station, ToneType, WidgetVisibilityState } from "@/src/components/Settings/settings.types";
+import type { PomodoroSettings, Station, ToneType, WidgetVisibilityState } from "@/src/components/Settings/settings.types";
 import { TabBundle } from "@/src/components/Settings/settings.types"
 
 type dashboardProps = {
@@ -18,6 +18,7 @@ type dashboardProps = {
   selectedVideo: File | null;
   selectedTones: Record<ToneType, File | null>;
   audioEnabled: boolean
+  pomodoroSetting: PomodoroSettings
 };
 
 const Dashboard = ({
@@ -32,7 +33,8 @@ const Dashboard = ({
   videoUrl,
   selectedVideo,
   selectedTones,
-  audioEnabled
+  audioEnabled,
+  pomodoroSetting
 }: dashboardProps) => {
   return (
     <div className="w-full h-full relative">
@@ -54,6 +56,7 @@ const Dashboard = ({
         selectedVideo={selectedVideo}
         audioEnabled={audioEnabled}
         selectedTones={selectedTones}
+        pomodoroSetting={pomodoroSetting}
       />
     </div>
   );

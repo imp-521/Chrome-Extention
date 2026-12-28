@@ -5,6 +5,7 @@ import React, { useEffect, useRef, useState } from "react";
 import { FaMusic } from "react-icons/fa";
 import { FiCheck, FiVolume2 } from "react-icons/fi";
 import { DEFAULT_POMODORO_SETTINGS, PomodoroSettings } from "../settings.types";
+import { deleteAudio, saveAudio } from "@/src/utils/audioDB";
 
 const MAX_AUDIO_DURATION = 10; // seconds
 const MAX_FILE_SIZE = 1 * 1024 * 1024; // 1 MB
@@ -94,7 +95,7 @@ const FocusSettings = ({ audioEnabled, selectedTones, setAudioEnabled, setSelect
     const audioUrl = URL.createObjectURL(file);
     const audio = new Audio(audioUrl);
 
-    audio.onloadedmetadata = () => {
+    audio.onloadedmetadata = async () => {
       URL.revokeObjectURL(audioUrl);
 
       if (!Number.isFinite(audio.duration)) {
@@ -114,10 +115,16 @@ const FocusSettings = ({ audioEnabled, selectedTones, setAudioEnabled, setSelect
       }
 
       // All Validations Passed
-      setSelectedTones((prev) => ({
-        ...prev,
-        [type]: file,
-      }));
+      try {
+        await saveAudio(type, file);
+
+        setSelectedTones((prev) => ({
+          ...prev,
+          [type]: file,
+        }));
+      } catch (error) {
+        console.error("Audio storage failed:", error);
+      }
     };
 
     audio.onerror = () => {
@@ -202,31 +209,47 @@ const FocusSettings = ({ audioEnabled, selectedTones, setAudioEnabled, setSelect
     };
   }, []);
 
- const handleDurationChange = (
-  key: "focusDuration" | "shortBreakDuration" | "longBreakDuration",
-  amount: number
-) => {
-  const minDuration = key === "shortBreakDuration" ? 1 : 5;
-  const maxDuration = key === "shortBreakDuration" ? 30 : 120;
+  const handleDurationChange = (
+    key: "focusDuration" | "shortBreakDuration" | "longBreakDuration",
+    amount: number
+  ) => {
+    const minDuration = key === "shortBreakDuration" ? 1 : 5;
+    const maxDuration = key === "shortBreakDuration" ? 30 : 120;
 
-  setPomodoroSettings((prev) => ({
-    ...prev,
-    [key]: Math.min(
-      maxDuration,
-      Math.max(minDuration, prev[key] + amount)
-    ),
-  }));
-};
+    setPomodoroSettings((prev) => ({
+      ...prev,
+      [key]: Math.min(
+        maxDuration,
+        Math.max(minDuration, prev[key] + amount)
+      ),
+    }));
+  };
 
   const handleIntervalChange = (amount: number) => {
     setPomodoroSettings((prev) => ({
       ...prev,
-      longBreakInterval: Math.max(1, prev.longBreakInterval + amount),
+      longBreakInterval: Math.min(
+        8,
+        Math.max(1, prev.longBreakInterval + amount)
+      ),
     }));
   };
 
   const handleResetPomodoro = () => {
     setPomodoroSettings(DEFAULT_POMODORO_SETTINGS);
+  };
+
+  const handleResetTone = async (type: ToneType) => {
+    try {
+      await deleteAudio(type);
+
+      setSelectedTones((prev) => ({
+        ...prev,
+        [type]: null,
+      }));
+    } catch (error) {
+      console.error("Failed to reset audio:", error);
+    }
   };
   return (
     <div className="w-full flex flex-col gap-5">
@@ -519,6 +542,7 @@ const FocusSettings = ({ audioEnabled, selectedTones, setAudioEnabled, setSelect
 
                     <button
                       type="button"
+                      onClick={() => handleResetTone("focus")}
                       className="rounded-full border border-white/30 bg-slate-800/50 px-4 py-2 text-[11px] font-semibold text-white/80 transition hover:bg-white/10"
                     >
                       Default Beep

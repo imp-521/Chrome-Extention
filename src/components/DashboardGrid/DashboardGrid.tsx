@@ -7,7 +7,7 @@ import Todo from "../Todo/Todo";
 import StreakGrid from "../StreakGrid/StreakGrid";
 import ImportantTabs from "../ImportantTabs/ImportantTabs";
 import TimeBoxing from "../TimeBoxing/TimeBoxing";
-import type { Station, ToneType, WidgetVisibilityState } from "@/src/components/Settings/settings.types";
+import type { PomodoroSettings, Station, ToneType, WidgetVisibilityState } from "@/src/components/Settings/settings.types";
 import { TabBundle } from "@/src/components/Settings/settings.types";
 
 type WidgetId = keyof WidgetVisibilityState;
@@ -38,6 +38,7 @@ type DashboardGridProps = {
   selectedVideo: File | null;
   selectedTones: Record<ToneType, File | null>;
   audioEnabled: boolean
+  pomodoroSetting: PomodoroSettings
 };
 
 const laptopWidgets: Widget[] = [
@@ -328,7 +329,8 @@ const DashboardGrid = ({
   videoUrl,
   selectedVideo,
   audioEnabled,
-  selectedTones
+  selectedTones,
+  pomodoroSetting
 }: DashboardGridProps) => {
   // in this state we are saving amount of rows and cols and also what device we are using
   const [grid, setGrid] = useState(() => {
@@ -522,6 +524,7 @@ const DashboardGrid = ({
                 <Pomodoro
                   audioEnabled={audioEnabled}
                   selectedTones={selectedTones}
+                  pomodoroSetting={pomodoroSetting}
                 />
               ) : (
                 <Component />

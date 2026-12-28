@@ -23,6 +23,7 @@ import {
   DEFAULT_SHORTCUTS,
   type Shortcut,
 } from "@/src/components/Settings/settings.types";
+import { getAudio } from "@/src/utils/audioDB";
 
 type Wallpaper = {
   type: "image" | "video";
@@ -78,7 +79,62 @@ const page = () => {
     rest: null,
   });
   const [pomodoroSettings, setPomodoroSettings] =
-  useState<PomodoroSettings>(DEFAULT_POMODORO_SETTINGS);
+    useState<PomodoroSettings>(DEFAULT_POMODORO_SETTINGS);
+  const [isPomodoroLoaded, setIsPomodoroLoaded] = useState(false);
+
+  useEffect(() => {
+    const loadAudioFiles = async () => {
+      try {
+        const focusFile = await getAudio("focus");
+        const restFile = await getAudio("rest");
+
+        setSelectedTones({
+          focus: focusFile ?? null,
+          rest: restFile ?? null,
+        });
+      } catch (error) {
+        console.error("Failed to load audio files:", error);
+      }
+    };
+
+    loadAudioFiles();
+  }, []);
+
+  useEffect(() => {
+    const loadPomodoroSettings = async () => {
+      const savedSettings = await storageGet("pomodoroSettings");
+      const savedAudioEnabled = await storageGet("audioEnabled");
+
+      setAudioEnabled(savedAudioEnabled ?? true);
+
+      if (
+        savedSettings &&
+        typeof savedSettings === "object" &&
+        "focusDuration" in savedSettings &&
+        "shortBreakDuration" in savedSettings &&
+        "longBreakDuration" in savedSettings &&
+        "longBreakInterval" in savedSettings &&
+        "autoStartBreaks" in savedSettings &&
+        "autoStartFocus" in savedSettings
+      ) {
+        setPomodoroSettings({
+          ...DEFAULT_POMODORO_SETTINGS,
+          ...savedSettings,
+        });
+      }
+
+      setIsPomodoroLoaded(true);
+    };
+
+    loadPomodoroSettings();
+  }, []);
+
+  useEffect(() => {
+    if (!isPomodoroLoaded) return;
+
+    storageSet("audioEnabled", audioEnabled);
+    storageSet("pomodoroSettings", pomodoroSettings);
+  }, [pomodoroSettings, isPomodoroLoaded, audioEnabled]);
 
   useEffect(() => {
     const loadSongSettings = async () => {
@@ -301,6 +357,7 @@ const page = () => {
             selectedVideo={selectedVideo}
             audioEnabled={audioEnabled}
             selectedTones={selectedTones}
+            pomodoroSetting={pomodoroSettings}
           />
         ) : (
           <>
