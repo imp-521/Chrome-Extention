@@ -10,9 +10,25 @@ type FocusAndRemindersProps = {
   setSelectedTones: React.Dispatch<React.SetStateAction<Record<ToneType, File | null>>>
   pomodoroSettings: PomodoroSettings
   setPomodoroSettings: React.Dispatch<React.SetStateAction<PomodoroSettings>>;
+  hydrationGoal: string;
+  setHydrationGoal: React.Dispatch<React.SetStateAction<string>>;
+  waterReminderEnabled: boolean;
+  setWaterReminderEnabled: React.Dispatch<
+    React.SetStateAction<boolean>
+  >;
+  hydrationTone: File | null;
+  setHydrationTone: React.Dispatch<
+    React.SetStateAction<File | null>
+  >;
 }
 
-const FocusAndReminders = ({ audioEnabled, selectedTones, setAudioEnabled, setSelectedTones, pomodoroSettings, setPomodoroSettings }: FocusAndRemindersProps) => {
+const FocusAndReminders = ({ audioEnabled, selectedTones, setAudioEnabled, setSelectedTones, pomodoroSettings, setPomodoroSettings,
+  hydrationGoal,
+  setHydrationGoal,
+  waterReminderEnabled,
+  setWaterReminderEnabled,
+  hydrationTone,
+  setHydrationTone }: FocusAndRemindersProps) => {
   return (
     <div className='flex flex-col gap-5'>
       {/* Header */}
@@ -28,7 +44,14 @@ const FocusAndReminders = ({ audioEnabled, selectedTones, setAudioEnabled, setSe
         />
       </div>
       <div>
-        <RemindersSettings />
+        <RemindersSettings
+          hydrationGoal={hydrationGoal}
+          setHydrationGoal={setHydrationGoal}
+          waterReminderEnabled={waterReminderEnabled}
+          setWaterReminderEnabled={setWaterReminderEnabled}
+          hydrationTone={hydrationTone}
+          setHydrationTone={setHydrationTone}
+        />
       </div>
     </div>
   )

@@ -50,6 +50,16 @@ type SettingsModalProps = {
   setSelectedTones: React.Dispatch<React.SetStateAction<Record<ToneType, File | null>>>
   pomodoroSettings: PomodoroSettings
   setPomodoroSettings: React.Dispatch<React.SetStateAction<PomodoroSettings>>;
+  hydrationGoal: string;
+  setHydrationGoal: React.Dispatch<React.SetStateAction<string>>;
+  waterReminderEnabled: boolean;
+  setWaterReminderEnabled: React.Dispatch<
+    React.SetStateAction<boolean>
+  >;
+  hydrationTone: File | null;
+  setHydrationTone: React.Dispatch<
+    React.SetStateAction<File | null>
+  >;
 };
 
 const SettingsModal = ({
@@ -84,7 +94,13 @@ const SettingsModal = ({
   setAudioEnabled,
   setSelectedTones,
   pomodoroSettings,
-  setPomodoroSettings
+  setPomodoroSettings,
+  hydrationGoal,
+  setHydrationGoal,
+  waterReminderEnabled,
+  setWaterReminderEnabled,
+  hydrationTone,
+  setHydrationTone
 }: SettingsModalProps) => {
   const [activeTab, setActiveTab] =
     useState<SettingsTab>("appearance");
@@ -163,6 +179,12 @@ const SettingsModal = ({
                 setSelectedTones={setSelectedTones}
                 pomodoroSettings={pomodoroSettings}
                 setPomodoroSettings={setPomodoroSettings}
+                hydrationGoal={hydrationGoal}
+                setHydrationGoal={setHydrationGoal}
+                waterReminderEnabled={waterReminderEnabled}
+                setWaterReminderEnabled={setWaterReminderEnabled}
+                hydrationTone={hydrationTone}
+                setHydrationTone={setHydrationTone}
               />
             )}
 

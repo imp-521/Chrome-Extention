@@ -19,6 +19,11 @@ type dashboardProps = {
   selectedTones: Record<ToneType, File | null>;
   audioEnabled: boolean
   pomodoroSetting: PomodoroSettings
+  hydrationGoal: string;
+  waterReminderEnabled: boolean;
+  hydrationTone: File | null;
+  setWaterReminderEnabled: React.Dispatch<
+    React.SetStateAction<boolean>>;
 };
 
 const Dashboard = ({
@@ -34,7 +39,11 @@ const Dashboard = ({
   selectedVideo,
   selectedTones,
   audioEnabled,
-  pomodoroSetting
+  pomodoroSetting,
+  hydrationGoal,
+  waterReminderEnabled,
+  hydrationTone,
+  setWaterReminderEnabled
 }: dashboardProps) => {
   return (
     <div className="w-full h-full relative">
@@ -57,6 +66,10 @@ const Dashboard = ({
         audioEnabled={audioEnabled}
         selectedTones={selectedTones}
         pomodoroSetting={pomodoroSetting}
+        hydrationGoal={hydrationGoal}
+        waterReminderEnabled={waterReminderEnabled}
+        hydrationTone={hydrationTone}
+        setWaterReminderEnabled={setWaterReminderEnabled}
       />
     </div>
   );

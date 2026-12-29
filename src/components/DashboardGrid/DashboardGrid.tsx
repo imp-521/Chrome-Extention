@@ -9,6 +9,8 @@ import ImportantTabs from "../ImportantTabs/ImportantTabs";
 import TimeBoxing from "../TimeBoxing/TimeBoxing";
 import type { PomodoroSettings, Station, ToneType, WidgetVisibilityState } from "@/src/components/Settings/settings.types";
 import { TabBundle } from "@/src/components/Settings/settings.types";
+import { DragDropProvider } from "@dnd-kit/react";
+import DraggableWidget from "@/src/components/DashboardGrid/DraggableWidget";
 
 type WidgetId = keyof WidgetVisibilityState;
 
@@ -39,6 +41,12 @@ type DashboardGridProps = {
   selectedTones: Record<ToneType, File | null>;
   audioEnabled: boolean
   pomodoroSetting: PomodoroSettings
+  hydrationGoal: string;
+  waterReminderEnabled: boolean;
+  hydrationTone: File | null;
+  setWaterReminderEnabled: React.Dispatch<
+    React.SetStateAction<boolean>
+  >;
 };
 
 const laptopWidgets: Widget[] = [
@@ -243,17 +251,6 @@ const desktopWidgets: Widget[] = [
   },
 ];
 
-// we defenited this object to connect each id to each component
-const widgetsComponents: Partial<Record<WidgetId, React.ComponentType<any>>> = {
-  focus: Pomodoro,
-  water: WaterReminder,
-  song: SongPlayer,
-  todo: Todo,
-  streak: StreakGrid,
-  "important-tabs": ImportantTabs,
-  "time-boxing": TimeBoxing,
-};
-
 // this is a fucntion that we use it  for finding out that the device is desktop or laptop
 const getDeviceTier = (width: number) => {
   return width >= 1600 ? "desktop" : "laptop";
@@ -274,7 +271,7 @@ const canPlace = (
   widget: Widget,
   col: number,
   row: number,
-  widgets: Widget[],
+  visibleWidgets: Widget[],
   grid: { cols: number; rows: number },
 ): boolean => {
   const cols = getWidgetCols(widget);
@@ -289,7 +286,7 @@ const canPlace = (
     return false;
   }
 
-  return widgets.every((other) => {
+  return visibleWidgets.every((other) => {
     if (other.id === widget.id) return true;
 
     const otherCols = getWidgetCols(other);
@@ -330,7 +327,11 @@ const DashboardGrid = ({
   selectedVideo,
   audioEnabled,
   selectedTones,
-  pomodoroSetting
+  pomodoroSetting,
+  hydrationGoal,
+  waterReminderEnabled,
+  hydrationTone,
+  setWaterReminderEnabled
 }: DashboardGridProps) => {
   // in this state we are saving amount of rows and cols and also what device we are using
   const [grid, setGrid] = useState(() => {
@@ -349,6 +350,10 @@ const DashboardGrid = ({
   const [widgets, setWidgets] = useState<Widget[]>(() =>
     grid.tier === "desktop" ? desktopWidgets : laptopWidgets,
   );
+  
+  const visibleWidgets = widgets.filter(
+  (widget) => widgetVisibility[widget.id],
+);
 
   // with useing this state we are saving the widgetId that we have selcted for dragging
   const [draggingWidgetId, setDraggingWidgetId] = useState<WidgetId | null>(
@@ -425,131 +430,166 @@ const DashboardGrid = ({
     };
   }, []);
 
+  const widgetContent: Record<WidgetId, React.ReactNode> = {
+    focus: (
+      <Pomodoro
+        audioEnabled={audioEnabled}
+        selectedTones={selectedTones}
+        pomodoroSetting={pomodoroSetting}
+      />
+    ),
+
+    water: (
+      <WaterReminder
+        hydrationGoal={hydrationGoal}
+        waterReminderEnabled={waterReminderEnabled}
+        hydrationTone={hydrationTone}
+        setWaterReminderEnabled={setWaterReminderEnabled}
+      />
+    ),
+
+    song: (
+      <SongPlayer
+        stations={stations}
+        autoPlay={autoPlay}
+        videoUrl={videoUrl}
+        selectedVideo={selectedVideo}
+      />
+    ),
+
+    todo: <Todo />,
+
+    streak: <StreakGrid activeTheme={activeTheme} />,
+
+    "important-tabs": (
+      <ImportantTabs importantTabs={importantTabs} />
+    ),
+
+    "time-boxing": <TimeBoxing />,
+  };
+
+  const updateTargetPosition = (clientX: number, clientY: number) => {
+    if (draggingWidgetId === null) return;
+
+    const rectElement = gridRef.current;
+    if (!rectElement) return;
+
+    const rect = rectElement.getBoundingClientRect();
+    const styles = window.getComputedStyle(rectElement);
+
+    const paddingLeft = parseFloat(styles.paddingLeft);
+    const paddingTop = parseFloat(styles.paddingTop);
+
+    const gapX = parseFloat(styles.columnGap);
+    const gapY = parseFloat(styles.rowGap);
+
+    const mouseX = clientX - rect.left - paddingLeft;
+    const mouseY = clientY - rect.top - paddingTop;
+
+    const contentWidth =
+      rect.width - paddingLeft - parseFloat(styles.paddingRight);
+
+    const contentHeight =
+      rect.height - paddingTop - parseFloat(styles.paddingBottom);
+
+    const cellWidth = (contentWidth - gapX * (grid.cols - 1)) / grid.cols;
+    const cellHeight = (contentHeight - gapY * (grid.rows - 1)) / grid.rows;
+
+    const rawCol = Math.floor(mouseX / (cellWidth + gapX)) + 1;
+    const rawRow = Math.floor(mouseY / (cellHeight + gapY)) + 1;
+
+    const col = Math.max(1, Math.min(grid.cols, rawCol));
+    const row = Math.max(1, Math.min(grid.rows, rawRow));
+
+    setTargetPosition({ col, row });
+  };
+
   return (
-    <div
-      style={{
-        gridTemplateColumns: `repeat(${grid.cols}, minmax(0, 1fr))`,
-        gridTemplateRows: `repeat(${grid.rows}, minmax(0, 1fr))`,
+    <DragDropProvider
+      onDragStart={(event) => {
+        const sourceId = event.operation.source?.id;
+
+        if (sourceId) {
+          setDraggingWidgetId(sourceId as WidgetId);
+        }
       }}
-      ref={gridRef}
-      onMouseMove={(event) => {
-        if (draggingWidgetId === null) return;
+      onDragMove={(event) => {
+        const { current } = event.operation.position;
 
-        const rectElement = gridRef.current;
-        if (!rectElement) return;
-
-        const rect = rectElement.getBoundingClientRect();
-        const styles = window.getComputedStyle(rectElement);
-
-        const paddingLeft = parseFloat(styles.paddingLeft);
-        const paddingTop = parseFloat(styles.paddingTop);
-
-        const gapX = parseFloat(styles.columnGap);
-        const gapY = parseFloat(styles.rowGap);
-
-        const mouseX = event.clientX - rect.left - paddingLeft;
-        const mouseY = event.clientY - rect.top - paddingTop;
-
-        const contentWidth =
-          rect.width - paddingLeft - parseFloat(styles.paddingRight);
-
-        const contentHeight =
-          rect.height - paddingTop - parseFloat(styles.paddingBottom);
-
-        const cellWidth = (contentWidth - gapX * (grid.cols - 1)) / grid.cols;
-        const cellHeight = (contentHeight - gapY * (grid.rows - 1)) / grid.rows;
-
-        const rawCol = Math.floor(mouseX / (cellWidth + gapX)) + 1;
-        const rawRow = Math.floor(mouseY / (cellHeight + gapY)) + 1;
-
-        const col = Math.max(1, Math.min(grid.cols, rawCol));
-        const row = Math.max(1, Math.min(grid.rows, rawRow));
-
-        setTargetPosition({ col, row });
+        updateTargetPosition(current.x, current.y);
       }}
-      onMouseUp={() => {
-        if (draggingWidgetId !== null && targetPosition !== null) {
-          moveWidget(draggingWidgetId, targetPosition.col, targetPosition.row);
+      onDragEnd={(event) => {
+        if (
+          !event.canceled &&
+          draggingWidgetId !== null &&
+          targetPosition !== null
+        ) {
+          moveWidget(
+            draggingWidgetId,
+            targetPosition.col,
+            targetPosition.row,
+          );
         }
 
         setDraggingWidgetId(null);
         setTargetPosition(null);
       }}
-      className="w-full h-full grid gap-3 overflow-auto p-6"
     >
-      {widgets.map((widget) => {
-        if (!widgetVisibility[widget.id]) return null;
-        const Component = widgetsComponents[widget.id];
+      <div
+        style={{
+          gridTemplateColumns: `repeat(${grid.cols}, minmax(0, 1fr))`,
+          gridTemplateRows: `repeat(${grid.rows}, minmax(0, 1fr))`,
+        }}
+        ref={gridRef}
+        className="w-full h-full grid gap-3 overflow-auto p-6"
+      >
+        {widgets.map((widget) => {
+          if (!widgetVisibility[widget.id]) return null;
 
-        // in this Variable we are saving the amount of cols that we have permition
-        const safeCols = getWidgetCols(widget);
+          // in this Variable we are saving the amount of cols that we have permition
+          const safeCols = getWidgetCols(widget);
 
-        // in this variable we are saving the last col that we can start from
-        const maxStartCol = grid.cols - safeCols + 1;
+          // in this variable we are saving the last col that we can start from
+          const maxStartCol = grid.cols - safeCols + 1;
 
-        // in this variable we are checking if the natural amount of col was higher than the mount we have permission we stop it
-        const safeCol = Math.min(widget.col, maxStartCol);
+          // in this variable we are checking if the natural amount of col was higher than the mount we have permission we stop it
+          const safeCol = Math.min(widget.col, maxStartCol);
 
-        const safeRows = getWidgetRows(widget);
-        const maxStartRow = grid.rows - safeRows + 1;
-        const safeRow = Math.min(widget.row, maxStartRow);
-        return (
+          const safeRows = getWidgetRows(widget);
+          const maxStartRow = grid.rows - safeRows + 1;
+          const safeRow = Math.min(widget.row, maxStartRow);
+          return (
+            <div
+              key={widget.id}
+              style={{
+                gridColumn: `${safeCol} / span ${safeCols}`,
+                gridRow: `${safeRow} / span ${safeRows}`,
+              }}
+            >
+              <DraggableWidget
+                id={widget.id}
+                disabled={!widget.draggable}
+              >
+                {widgetContent[widget.id]}
+              </DraggableWidget>
+            </div>
+          );
+        })}
+
+        {targetPosition !== null && draggingWidget && (
           <div
-            key={widget.id}
             style={{
-              gridColumn: `${safeCol} / span ${safeCols}`,
-              gridRow: `${safeRow} / span ${safeRows}`,
+              gridColumn: `${targetPosition.col} / span ${getWidgetCols(draggingWidget)}`,
+              gridRow: `${targetPosition.row} / span ${getWidgetRows(draggingWidget)}`,
             }}
-            // onMouseDown={() => {
-            //   setDraggingWidgetId(widget.id);
-            // }}
-            className=""
-          >
-            {Component ? (
-              widget.id === "streak" ? (
-                <StreakGrid activeTheme={activeTheme} />
-              ) : widget.id === "important-tabs" ? (
-                <ImportantTabs
-                  importantTabs={importantTabs}
-                />
-
-              ) : widget.id === "song" ? (
-                <SongPlayer
-                  stations={stations}
-                  autoPlay={autoPlay}
-                  videoUrl={videoUrl}
-                  selectedVideo={selectedVideo}
-                />
-                ) : widget.id === "focus" ? (
-                <Pomodoro
-                  audioEnabled={audioEnabled}
-                  selectedTones={selectedTones}
-                  pomodoroSetting={pomodoroSetting}
-                />
-              ) : (
-                <Component />
-              )
-            ) : (
-              <h2>{widget.title}</h2>
-            )}
-          </div>
-        );
-      })}
-
-      {/* {targetPosition !== null && draggingWidget && (
-        <div
-          style={{
-            gridColumn: `${targetPosition.col} / span ${getWidgetCols(draggingWidget)}`,
-            gridRow: `${targetPosition.row} / span ${getWidgetRows(draggingWidget)}`,
-          }}
-          className={`${
-            isTargetValid
+            className={`${isTargetValid
               ? "bg-green-400/30 border-2 border-green-400"
               : "bg-red-400/30 border-2 border-red-400"
-          } rounded-lg pointer-events-none`}
-        />
-      )} */}
-    </div>
+              } rounded-lg pointer-events-none`}
+          />
+        )}
+      </div>
+    </DragDropProvider>
   );
 };
 

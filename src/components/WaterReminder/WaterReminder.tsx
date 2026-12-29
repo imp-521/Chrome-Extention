@@ -2,18 +2,25 @@ import React, { useEffect, useState } from "react";
 import { MdDragIndicator } from "react-icons/md";
 import { RiCupLine, RiDrinksLine, RiDropLine, RiNotification3Fill, RiNotification3Line } from "react-icons/ri";
 
-const WaterReminder = () => {
-  const [goalMl, setGoalMl] = useState(2000);
+type WaterReminderProps = {
+  hydrationGoal: string;
+  waterReminderEnabled: boolean;
+  hydrationTone: File | null;
+  setWaterReminderEnabled: React.Dispatch<
+    React.SetStateAction<boolean>
+  >;
+}
+
+
+const WaterReminder = ({hydrationGoal, waterReminderEnabled, hydrationTone, setWaterReminderEnabled} : WaterReminderProps) => {
+  const goalMl = Number.parseFloat(hydrationGoal) * 1000;
   const [drunkMl, setDrunkMl] = useState(0);
-  const [reminderEnabled, setReminderEnabled] = useState(false);
   const remainingMl = Math.max(0, goalMl - drunkMl);
   const percentage = Math.min(
     100,
     Math.max(0, Math.round((drunkMl / goalMl) * 100)),
   );
   const isGoalAchieved = drunkMl >= goalMl;
-  const [isLoaded, setIsLoaded] = useState(false);
-  const [savedDate, setSavedDate] = useState<string | null>(null);
 
   const updateDrunk = (nextDrunkMl: number) => {
     const safe = Math.min(goalMl, Math.max(0, Math.round(nextDrunkMl)));
@@ -21,7 +28,7 @@ const WaterReminder = () => {
   };
 
   const toggleReminder = () => {
-    setReminderEnabled((prev) => !prev);
+    setWaterReminderEnabled((prev) => !prev);
   };
 
   const formatLiters = (ml: number) => {
@@ -31,40 +38,6 @@ const WaterReminder = () => {
   const getTodayDay = () => {
     return new Date().toISOString().split("T")[0];
   };
-
-  // in this use we are reading the informations in the local storage
-  useEffect(() => {
-    const savedDrunkMl = localStorage.getItem("water-drunk");
-    const savedGoalMl = localStorage.getItem("water-goal");
-    const savedReminder = localStorage.getItem("water-reminder");
-    const savedDate = localStorage.getItem("water-date");
-    const today = getTodayDay();
-    if (savedDate === today) {
-      setDrunkMl(Number(savedDrunkMl));
-    } else {
-      setDrunkMl(0);
-      setSavedDate(today);
-    }
-
-    if (savedGoalMl !== null) {
-      setGoalMl(Number(savedGoalMl));
-    }
-
-    if (savedReminder !== null) {
-      setReminderEnabled(savedReminder === "true");
-    }
-
-    setIsLoaded(true);
-  }, []);
-
-  // in this use we are saving the informations in the local storage
-  useEffect(() => {
-    if (!isLoaded) return;
-    localStorage.setItem("water-drunk", String(drunkMl));
-    localStorage.setItem("water-goal", String(goalMl));
-    localStorage.setItem("water-reminder", String(reminderEnabled));
-    localStorage.setItem("water-date", String(savedDate));
-  }, [drunkMl, isLoaded, goalMl, reminderEnabled, savedDate]);
 
   return (
     <div className="figma-glass-static water-widget rounded-[26px] px-4 py-2.5 text-white font-gilroy-medium w-full h-full select-none flex flex-col gap-3 shadow-2xl relative overflow-hidden">
@@ -79,9 +52,9 @@ const WaterReminder = () => {
           type="button"
           onClick={toggleReminder}
           className="figma-glass-static h-7 w-7 rounded-full flex items-center justify-center text-white"
-          title={reminderEnabled ? "Reminder On" : "Reminder Off"}
+          title={waterReminderEnabled ? "Reminder On" : "Reminder Off"}
         >
-          {reminderEnabled ? (
+          {waterReminderEnabled ? (
             <RiNotification3Fill className="text-xs" />
           ) : (
             <RiNotification3Line className="text-xs" />

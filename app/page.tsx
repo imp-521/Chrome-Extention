@@ -81,6 +81,11 @@ const page = () => {
   const [pomodoroSettings, setPomodoroSettings] =
     useState<PomodoroSettings>(DEFAULT_POMODORO_SETTINGS);
   const [isPomodoroLoaded, setIsPomodoroLoaded] = useState(false);
+  const [hydrationGoal, setHydrationGoal] = useState("2.0 L");
+  const [waterReminderEnabled, setWaterReminderEnabled] =
+    useState(false);
+  const [hydrationTone, setHydrationTone] =
+    useState<File | null>(null);
 
   useEffect(() => {
     const loadAudioFiles = async () => {
@@ -358,6 +363,10 @@ const page = () => {
             audioEnabled={audioEnabled}
             selectedTones={selectedTones}
             pomodoroSetting={pomodoroSettings}
+            hydrationGoal={hydrationGoal}
+            waterReminderEnabled={waterReminderEnabled}
+            hydrationTone={hydrationTone}
+            setWaterReminderEnabled={setWaterReminderEnabled}
           />
         ) : (
           <>
@@ -401,6 +410,12 @@ const page = () => {
             setSelectedTones={setSelectedTones}
             pomodoroSettings={pomodoroSettings}
             setPomodoroSettings={setPomodoroSettings}
+            hydrationGoal={hydrationGoal}
+            setHydrationGoal={setHydrationGoal}
+            waterReminderEnabled={waterReminderEnabled}
+            setWaterReminderEnabled={setWaterReminderEnabled}
+            hydrationTone={hydrationTone}
+            setHydrationTone={setHydrationTone}
           />
         )}
       </div>
